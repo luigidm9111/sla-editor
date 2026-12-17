@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; licenza del contenuto: non specificata nella tesi (NON TROVATO) -> uso interno/da verificare",
+  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; dato dalla tesi magistrale dell autore (Luigi, SUN 2014/2015); le fonti originali e le relative licenze sono elencate in THIRD_PARTY_NOTICES.md",
   "pages": "57-58 (esempio), 116-139 (App. B2)",
   "note": "Estratto automatico: controllare a mano description/formula multi-riga. Tipi metrica p.56: Percentuali, Intere, Yes/No, Livelli. Valori vuoti -> null. Le fonti citate (NIST SP800-55 v1, EU FP7 A4Cloud, EU FP7 SPECS, EU H2020 MUSA) hanno licenze proprie non verificate."
  },

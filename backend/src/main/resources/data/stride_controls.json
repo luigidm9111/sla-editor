@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; licenza del contenuto: non specificata nella tesi (NON TROVATO) -> uso interno/da verificare",
+  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; dato dalla tesi magistrale dell autore (Luigi, SUN 2014/2015); le fonti originali e le relative licenze sono elencate in THIRD_PARTY_NOTICES.md",
   "pages": "55 (tabella STRIDE -> controlli, lista \"All controls\")",
   "note": "ID come in tesi (alcuni ID ripetuti tra categorie, es. CA-7/CA-8/RA-5)"
  },

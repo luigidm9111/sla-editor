@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; licenza del contenuto: non specificata nella tesi (NON TROVATO) -> uso interno/da verificare",
+  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; dato dalla tesi magistrale dell autore (Luigi, SUN 2014/2015); le fonti originali e le relative licenze sono elencate in THIRD_PARTY_NOTICES.md",
   "pages": "34-35 (testo+fig.9), 57-58, 116-139 (ID CCM citati nelle metriche)",
   "license_note": "CSA CCM v3.0.1 / CAIQ: (c) Cloud Security Alliance, licenza propria; qui solo nomi domini e ID citati in tesi",
   "caiq": "NON TROVATO: la tesi non riporta domande CAIQ ne mappature CCM->NIST (solo descrizione p.35)",

@@ -75,7 +75,7 @@ File in [`deploy/`](deploy): `slaeditor.service` (systemd, loopback `127.0.0.1:9
 Non sono implementati il confronto fra provider e l'istanziazione automatica dello SLA. La scala numerica di `minrisk` e il formato XML completo non sono definiti dalla tesi e seguono scelte del progetto (vedi [`docs/SPEC.md`](docs/SPEC.md)). Frontend AngularJS 1.5 è fuori supporto (EOL): usare solo in demo/didattica. Nessun test automatico di UI.
 
 ### Licenza e crediti
-Codice sotto **licenza MIT** (vedi [`LICENSE`](LICENSE)). I dati NIST SP 800-53 r4 sono **di pubblico dominio** (US Gov). CSA CCM/CAIQ: soggetti ai termini CSA. Crediti: progetti SPECS/MUSA; NIST, OWASP, CSA. Dati personali e identificativi dell'autore sono stati rimossi dal repository.
+Codice sotto **licenza MIT** (vedi [`LICENSE`](LICENSE)). I dati NIST SP 800-53 r4 sono **di pubblico dominio** (US Gov). CSA CCM: sono inclusi solo nomi di dominio e ID dei controlli (riferimenti), soggetti ai termini CSA; i dati OWASP sono CC BY-SA 4.0. Elenco completo di componenti e licenze di terzi in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) (la MIT vale solo per il codice originale). Crediti: progetti SPECS/MUSA; NIST, OWASP, CSA. Dati personali e identificativi dell'autore sono stati rimossi dal repository.
 
 ## English
 
@@ -109,7 +109,7 @@ See [`deploy/`](deploy): systemd unit (loopback `127.0.0.1:9190`, `-Xmx128m -XX:
 Provider comparison and automatic SLA instantiation are not implemented. The numeric `minrisk` scale and the full XML schema are not defined by the thesis and follow project choices (see [`docs/SPEC.md`](docs/SPEC.md)). AngularJS 1.5 is end-of-life: demo/educational use only.
 
 ### License and credits
-**MIT** ([`LICENSE`](LICENSE)). NIST SP 800-53 r4 data is **public domain**; CSA CCM/CAIQ under CSA terms. Credits: SPECS/MUSA projects, NIST, OWASP, CSA. Personal data has been removed from this repository.
+**MIT** ([`LICENSE`](LICENSE)). NIST SP 800-53 r4 data is **public domain**; CSA CCM: only domain names/control IDs (references), under CSA terms; OWASP data CC BY-SA 4.0. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for every third-party component and license (MIT applies only to original code). Credits: SPECS/MUSA projects, NIST, OWASP, CSA. Personal data has been removed from this repository.
 
 ### Screenshot disponibili
 - `docs/img/d-02-start.png`

@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; licenza del contenuto: non specificata nella tesi (NON TROVATO) -> uso interno/da verificare",
+  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; dato dalla tesi magistrale dell autore (Luigi, SUN 2014/2015); le fonti originali e le relative licenze sono elencate in THIRD_PARTY_NOTICES.md",
   "pages": "43-49 (descrizioni), 50-53 (tipo componente/STRIDE/condition), 108-115 (Appendice B1 mappatura controlli)",
   "note": "owasp_top10_2013 e dedotto dal nome (fig.2 p.20); null = non in Top10 2013. Condition vuota in tesi => NON TROVATO.",
   "anomalies": [
