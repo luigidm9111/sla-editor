@@ -1,0 +1,250 @@
+{
+ "_meta": {
+  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; licenza del contenuto: non specificata nella tesi (NON TROVATO) -> uso interno/da verificare",
+  "pages": "22-28 (+ fig.5-7 immagini)",
+  "license_note": "Metodologia OWASP Risk Rating (OWASP, CC BY-SA); testo italiano da tesi"
+ },
+ "formula": "Rischio = Probabilita * Impatto (matrice fig.7); livello Likelihood = media aritmetica dei 8 fattori (4 Threat agent + 4 Vulnerability); Impact tecnico = media 4 fattori; Impact business = media 4 fattori; \"il valore di impatto business, se valutabile, e assunto come globale\"",
+ "score_range": "0-9 per fattore (p.23)",
+ "levels": [
+  {
+   "range": "0 to <3",
+   "level": "LOW",
+   "color_fig6": "verde chiaro"
+  },
+  {
+   "range": "3 to <6",
+   "level": "MEDIUM",
+   "color_fig6": "giallo"
+  },
+  {
+   "range": "6 to 9",
+   "level": "HIGH",
+   "color_fig6": "rosso"
+  }
+ ],
+ "ui_scale_fig27": [
+  "VERY LOW",
+  "LOW",
+  "MEDIUM",
+  "HIGH",
+  "CRITICAL"
+ ],
+ "overall_matrix_fig7": {
+  "rows_impact": [
+   "HIGH",
+   "MEDIUM",
+   "LOW"
+  ],
+  "cols_likelihood": [
+   "LOW",
+   "MEDIUM",
+   "HIGH"
+  ],
+  "cells": {
+   "HIGH": [
+    "Medium",
+    "High",
+    "Critical"
+   ],
+   "MEDIUM": [
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "LOW": [
+    "Note",
+    "Low",
+    "Medium"
+   ]
+  }
+ },
+ "factors": {
+  "Threat agent factors": {
+   "Skill level": {
+    "q": "Quanto e qualificato tecnicamente il gruppo di attaccanti?",
+    "opts": {
+     "Capacita di penetrare i sistemi di sicurezza": 9,
+     "competenze della rete e di programmazione": 6,
+     "utenti esperti": 5,
+     "alcune competenze tecniche": 3,
+     "senza competenze tecniche": 1
+    }
+   },
+   "Motive": {
+    "q": "Quanto e motivato questo gruppo a trovare e sfruttare la vulnerabilita?",
+    "opts": {
+     "Basso o nessuna ricompensa": 1,
+     "possibile ricompensa": 4,
+     "alta ricompensa": 9
+    }
+   },
+   "Opportunity": {
+    "q": "Quali sono le risorse e le opportunita necessarie per questo gruppo per trovare e sfruttare la vulnerabilita?",
+    "opts": {
+     "Accesso completo o risorse costose richieste": 0,
+     "accesso speciale o risorse necessarie": 4,
+     "un po di accesso o risorse necessarie": 7,
+     "nessun accesso o risorse necessarie": 9
+    }
+   },
+   "Size": {
+    "q": "Quanto e grande il gruppo?",
+    "opts": {
+     "Sviluppatori": 2,
+     "amministratori di sistema": 2,
+     "utenti intranet": 4,
+     "partner": 5,
+     "utenti autenticati": 6,
+     "utenti di Internet anonimi": 9
+    }
+   }
+  },
+  "Vulnerability factors": {
+   "Ease of discovery": {
+    "q": "Quanto e facile per il gruppo arrivare alla scoperta della vulnerabilita?",
+    "opts": {
+     "Praticamente impossibile": 1,
+     "difficile": 3,
+     "facile": 7,
+     "utilizza strumenti automatizzati": 9
+    }
+   },
+   "Ease of exploit": {
+    "q": "Quanto e facile per il gruppo sfruttare realmente questa vulnerabilita?",
+    "opts": {
+     "Teorica": 1,
+     "difficile": 3,
+     "semplice": 5,
+     "utilizza strumenti automatizzati": 9
+    }
+   },
+   "Awareness": {
+    "q": "Quanto e nota la vulnerabilita al gruppo?",
+    "opts": {
+     "Sconosciuta": 1,
+     "nascosta": 4,
+     "ovvia": 6,
+     "pubblica": 9
+    }
+   },
+   "Intrusion detection": {
+    "q": "Quanto e probabile che un exploit venga rilevato?",
+    "opts": {
+     "Rilevamento attivo nell applicazione": 1,
+     "rilevazione e valutazione": 3,
+     "rilevazione e non valutazione": 8,
+     "non e rilevato": 9
+    }
+   }
+  },
+  "Technical impact": {
+   "Loss of confidentiality": {
+    "q": "Quanti dati sarebbero divulgati e quanto sono sensibili?",
+    "opts": {
+     "Pochi dati non sensibili": 2,
+     "pochi dati critici": 6,
+     "numerosi dati non sensibili": 6,
+     "numerosi dati critici": 7,
+     "tutti i dati": 9
+    },
+    "nota": "(p.25: sic - \"pochi dati critici (6)\" e \"numerosi dati non sensibili (6)\" come in tesi)"
+   },
+   "Loss of integrity": {
+    "q": "Quanti dati potrebbero essere danneggiati e quanto sono danneggiati?",
+    "opts": {
+     "Pochi dati leggermente danneggiati": 1,
+     "pochi dati gravemente danneggiati": 3,
+     "numerosi dati leggermente danneggiati": 5,
+     "numerosi dati gravemente danneggiati": 7,
+     "tutti i dati totalmente corrotti": 9
+    }
+   },
+   "Loss of availability": {
+    "q": "Quanto e compromesso il servizio e quanto e vitale?",
+    "opts": {
+     "Pochi servizi secondari interrotti": 1,
+     "pochi servizi primari interrotti": 5,
+     "molti servizi secondari interrotti": 5,
+     "molti servizi primari interrotti": 7,
+     "tutti i servizi completamente persi": 9
+    }
+   },
+   "Loss of accountability": {
+    "q": "Le azioni del gruppo di agenti sono riconducibili ad individui?",
+    "opts": {
+     "Completamente tracciabili": 1,
+     "eventualmente tracciabili": 7,
+     "completamente anonime": 9
+    }
+   }
+  },
+  "Business impact": {
+   "Financial damage": {
+    "q": "A quanto ammonta il danno finanziario causato da un exploit?",
+    "opts": {
+     "Meno del costo per risolvere la vulnerabilita": 1,
+     "effetto marginale sul profitto annuale": 3,
+     "effetto significativo sul risultato annuale": 7,
+     "il fallimento": 9
+    }
+   },
+   "Reputation damage": {
+    "q": "Un exploit che causa una perdita di reputazione quanti danni finanziari puo causare?",
+    "opts": {
+     "Danni minimi": 1,
+     "la perdita di grandi clienti": 4,
+     "perdita di beni": 5,
+     "il danno al brand": 9
+    }
+   },
+   "Non-compliance": {
+    "q": "Quanto fa esporre la non-compliance?",
+    "opts": {
+     "piccole violazioni": 2,
+     "grandi violazioni": 5,
+     "violazioni di alto livello": 7
+    }
+   },
+   "Privacy violation": {
+    "q": "Quante informazioni personali potrebbero essere divulgate?",
+    "opts": {
+     "Di un individuo": 3,
+     "di centinaia di persone": 5,
+     "di migliaia di persone": 7,
+     "di milioni di persone": 9
+    }
+   }
+  }
+ },
+ "worked_example_fig5": {
+  "likelihood_inputs": [
+   5,
+   2,
+   7,
+   1,
+   3,
+   6,
+   9,
+   2
+  ],
+  "likelihood": 4.375,
+  "likelihood_level": "MEDIUM",
+  "technical_inputs": [
+   9,
+   7,
+   5,
+   8
+  ],
+  "technical": 7.25,
+  "technical_level": "HIGH",
+  "business_inputs": [
+   1,
+   2,
+   1,
+   5
+  ],
+  "business": 2.25,
+  "business_level": "LOW"
+ }
+}

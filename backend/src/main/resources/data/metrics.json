@@ -1,0 +1,830 @@
+{
+ "_meta": {
+  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; licenza del contenuto: non specificata nella tesi (NON TROVATO) -> uso interno/da verificare",
+  "pages": "57-58 (esempio), 116-139 (App. B2)",
+  "note": "Estratto automatico: controllare a mano description/formula multi-riga. Tipi metrica p.56: Percentuali, Intere, Yes/No, Livelli. Valori vuoti -> null. Le fonti citate (NIST SP800-55 v1, EU FP7 A4Cloud, EU FP7 SPECS, EU H2020 MUSA) hanno licenze proprie non verificate."
+ },
+ "metrics": [
+  {
+   "seq": 1,
+   "name": "Vulnerability Measure",
+   "page": 116,
+   "description_it": "Misura l'efficienza in percentuale (%) delle vulnerabilità mitigate dopo la scoperta entro il periodo di tempo definito dall’azienda. Obiettivo strategico: Garantire un ambiente di sicurezza globale e le responsabilità per il personale, le strutture e prodotti. Obiettivo per la sicurezza delle informazioni: verificare se tutte le vulnerabilità sono identificate e mitigate.",
+   "formula": "(Numero di vulnerabilità identificate e mitigate nel periodo di tempo stabilito / numero di vulnerabilità identificate nel periodo di tempo) * 100",
+   "value": "0 ≤ integer ≤ 100",
+   "unit": "%",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "ge (>=)",
+   "source": "NIST SP800-55 v1",
+   "ccm_v301": [
+    "TVM-02"
+   ],
+   "nist_800_53_r4": [
+    "RA-5"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 2,
+   "name": "Remote Access Control Measure",
+   "page": 116,
+   "description_it": "Misura la percentuale (%) degli access point remoti utilizzati per ottenere l’accesso non autorizzato. Obiettivo strategico: Garantire un ambiente di sicurezza globale e la responsabilità per il personale, le strutture e prodotti. Obiettivo per la sicurezza delle informazioni: limitare le informazioni, il sistema e l'accesso a persone o macchine che sono identificabili, conosciute, credibili, e autorizzate.",
+   "formula": "(Numero di access point remoti utilizzati per ottenere l’accesso non autorizzato / numero totale di access point remoti) * 100",
+   "value": "0 ≤ integer ≤ 100",
+   "unit": "%",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "le (<=)",
+   "source": "NIST SP800-55 v1",
+   "ccm_v301": [
+    "IAM-02"
+   ],
+   "nist_800_53_r4": [
+    "AC-17"
+   ],
+   "threat": "Advanced Persistent Threats (APTs)"
+  },
+  {
+   "seq": 3,
+   "name": "User Accounts Measure",
+   "page": 117,
+   "description_it": "Misura la percentuale (%) degli utenti con accesso agli account condivisi. Obiettivo strategico: Garantire un ambiente di sicurezza globale e la responsabilità per il personale, le strutture e prodotti. Obiettivo per la sicurezza delle informazioni: Tutti gli utenti del sistema sono identificati ed autenticati in conformità con la politica di sicurezza.",
+   "formula": "(Numero di utenti con accesso agli account condivisi / numero totale di utenti) * 100",
+   "value": "0 ≤ integer ≤ 100",
+   "unit": "%",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "le (<=)",
+   "source": "NIST SP800-55 v1",
+   "ccm_v301": [
+    "IAM-12"
+   ],
+   "nist_800_53_r4": [
+    "AC-2",
+    "AC-3",
+    "IA-2"
+   ],
+   "threat": "Account Hijacking"
+  },
+  {
+   "seq": 4,
+   "name": "Media Sanitization Measure",
+   "page": 118,
+   "description_it": "Misura la percentuale (%) dei supporti che passano il testing delle procedure di sanificazione secondo il FIPS 199 per sistemi ad alto impatto. Obiettivo strategico: Garantire un ambiente di sicurezza globale e la responsabilità per il personale, le strutture e prodotti. Obiettivo per la sicurezza delle informazioni: Sterilizzare o distruggere il supporto informativo prima dello smaltimento o del rilascio per il riutilizzo.",
+   "formula": "(Numero di supporti che passano il test delle procedure di sanificazione / numero totale di supporti testati) * 100",
+   "value": "0 ≤ integer ≤ 100",
+   "unit": "%",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "ge (>=)",
+   "source": "NIST SP800-55 v1",
+   "ccm_v301": [],
+   "nist_800_53_r4": [
+    "MP-6"
+   ],
+   "threat": "Snooping on Deleted Storage Blocks"
+  },
+  {
+   "seq": 5,
+   "name": "Risk Assessment Vulnerability Measure",
+   "page": 119,
+   "description_it": "Misura la percentuale (%) delle vulnerabilità mitigate nei tempi previsti dall’organizzazione. Obiettivo strategico: Garantire un ambiente di sicurezza globale e la responsabilità per il personale, le strutture e prodotti. Obiettivo per la sicurezza delle informazioni: valutare periodicamente il rischio associato alle funzioni organizzative.",
+   "formula": "(Numero di vulnerabilità mitigate / numero totale di vulnerabilità identificate e documentate attraverso le scansioni) * 100",
+   "value": "0 ≤ integer ≤ 100",
+   "unit": "%",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "ge (>=)",
+   "source": "NIST SP800-55 v1",
+   "ccm_v301": [
+    "GRM-10"
+   ],
+   "nist_800_53_r4": [
+    "RA-5",
+    "CA-5"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 6,
+   "name": "System and Communication Protection Measure",
+   "page": 119,
+   "description_it": "Misura la percentuale di computer e dispositivi mobili che eseguono tutte le operazioni di crittografia utilizzando moduli crittografici convalidati. Obiettivo strategico: accelerare lo sviluppo e l'utilizzo di un'infrastruttura di informazione elettronica. Obiettivo per la sicurezza delle informazioni: Stanziare risorse sufficienti per proteggere adeguatamente le infrastrutture.",
+   "formula": "(Numero di computer e dispositivi mobili che eseguono tutte le operazioni di crittografia / numero totale di computer e dispositivi mobili) * 100",
+   "value": "0 ≤ integer ≤ 100",
+   "unit": "%",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "ge (>=)",
+   "source": "NIST SP800-55 v1",
+   "ccm_v301": [],
+   "nist_800_53_r4": [
+    "SC-13"
+   ],
+   "threat": "Sensitive Data Exposure"
+  },
+  {
+   "seq": 7,
+   "name": "Authorized collection of PII",
+   "page": 120,
+   "description_it": "Questa metrica descrive la copertura delle autorizzazioni per la raccolta di dati personali (PII).",
+   "formula": "(Numero di record PII raccolti per i quali esiste l'autorizzazione / Numero totale di record PII raccolti) * 100",
+   "value": "0 ≤ integer ≤ 100",
+   "unit": "%",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "ge (>=)",
+   "source": "EU FP7 A4Cloud",
+   "ccm_v301": [
+    "AIS-02",
+    "DSI-06/07"
+   ],
+   "nist_800_53_r4": [
+    "AP-1",
+    "IP-1"
+   ],
+   "threat": "Over-privileged application and accounts"
+  },
+  {
+   "seq": 8,
+   "name": "Data classification",
+   "page": 121,
+   "description_it": "Questa metrica descrive una percentuale della misura in cui i dati privati sono identificati e classificati in base alla sensibilità e al rischio.",
+   "formula": "(Numero di record PII raccolti che sono stati classificati / Numero totale di record PII raccolti) *100",
+   "value": "0 ≤ integer ≤ 100",
+   "unit": "%",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "ge (>=)",
+   "source": "EU FP7 A4Cloud",
+   "ccm_v301": [
+    "DSI-01"
+   ],
+   "nist_800_53_r4": [
+    "SE-1"
+   ],
+   "threat": "Sensitive Data Exposure"
+  },
+  {
+   "seq": 9,
+   "name": "Level of confidentiality",
+   "page": 121,
+   "description_it": "Questa metrica indica il livello di riservatezza raggiunto da un sistema per quanto riguarda i dati client indipendentemente dai mezzi utilizzati per raggiungere questo obiettivo.",
+   "formula": "Livello 0 - La riservatezza dei dati non soddisfa nessuno dei livelli successivi. Livello 1 - I dati possono essere accessibili da parte del personale del fornitore di servizi cloud per fini operativi regolari, sotto il controllo di un meccanismo di autenticazione, autorizzazione e accounting (AAA). Livello 2 - Misure e tecniche organizzative sono in atto in modo tale che i dati possono essere accessibili solo al personale CSP privilegiato (amministratori) per il debug o la manutenzione, sotto il controllo di un meccanismo AAA. Livello 3 - Misure e tecniche organizzative sono in atto in modo che i dati siano accessibili solo al personale privilegiato CSP per rispondere alle forze dell'ordine o alle domande straordinarie effettuate dal cliente, sotto il controllo di un meccanismo di AAA. Livello 4 - I dati vengono crittografati dal client con chiavi crittografiche che non sono scelte dal provider.",
+   "value": "0 ≤ integer ≤ 4",
+   "unit": "(level)",
+   "default": "0",
+   "min": null,
+   "max": null,
+   "operator": "ge (>=)",
+   "source": "EU FP7 A4Cloud",
+   "ccm_v301": [
+    "EKM-01",
+    "EKM-04"
+   ],
+   "nist_800_53_r4": [],
+   "threat": "Sensitive Data Exposure"
+  },
+  {
+   "seq": 10,
+   "name": "Key Exposure Level",
+   "page": 122,
+   "description_it": "Questa metrica di esposizione della chiave indica il livello di riservatezza associato ai segreti di crittografia, dal punto di vista del cliente cloud.",
+   "formula": "Livello 0 - L’accesso per decifrare i dati o i segreti di crittografia da parte del CSP è necessario per fornire alcune funzionalità del servizio. Livello 1 - L’accesso per decifrare i dati o i segreti di crittografia è a disposizione del personale CSP, solo per scopi amministrativi o di debug. Livello 2 - L’accesso ai dati decriptati o ai segreti di crittografia è a disposizione del personale CSP, solo per scopi amministrativi o di debug. Esso è governato dal principio del doppio controllo e della divisione delle conoscenze. Livello 3 - L’accesso ai dati decriptati o ai segreti di crittografia è a disposizione del personale CSP in soli casi eccezionali. Esso è governato dal principio del doppio controllo e della divisione delle conoscenze, sotto la supervisione di un modulo di protezione hardware. Livello 4 - I segreti crittografici necessari per decodificare i dati sono noti solo al cliente cloud.",
+   "value": "0 ≤ integer ≤ 4",
+   "unit": "(level)",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "le (<=)",
+   "source": "EU FP7 A4Cloud",
+   "ccm_v301": [
+    "EKM-01",
+    "EKM-04"
+   ],
+   "nist_800_53_r4": [],
+   "threat": "Sensitive Data Exposure"
+  },
+  {
+   "seq": 11,
+   "name": "Number of Data Subject Access Requests",
+   "page": 123,
+   "description_it": "Questa metrica descrive il numero di richieste d’accesso ai dati ricevute durante un determinato periodo di tempo.",
+   "formula": "Numero di richieste d’accesso ai dati durante un determinato periodo di tempo.",
+   "value": "integer > 0",
+   "unit": "(access)",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "le (<=)",
+   "source": "EU FP7 A4Cloud",
+   "ccm_v301": [
+    "IAM-09",
+    "DSI-06"
+   ],
+   "nist_800_53_r4": [
+    "IP-2"
+   ],
+   "threat": "Missing Function Level Access Control"
+  },
+  {
+   "seq": 12,
+   "name": "Responded data subject access requests",
+   "page": 124,
+   "description_it": "Questa metrica descrive la percentuale di richieste di accesso ai dati alle quali è stata data risposta, e per cui esiste un record della richiesta e della risposta.",
+   "formula": "(Numero di risposte alle richieste di accesso ai dati / Numero di richieste di accesso ai dati durante un determinato periodo di tempo) *100",
+   "value": "0 ≤ integer ≤ 100",
+   "unit": "%",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "ge (>=)",
+   "source": "EU FP7 A4Cloud",
+   "ccm_v301": [
+    "IAM-09",
+    "DSI-06"
+   ],
+   "nist_800_53_r4": [
+    "IP-2"
+   ],
+   "threat": "Missing Function Level Access Control"
+  },
+  {
+   "seq": 13,
+   "name": "Identity Assurance",
+   "page": 124,
+   "description_it": "Questa metrica descrive la percentuale di richieste di accesso ai dati alle quali è stata data risposta, e per cui esiste un record della richiesta e della risposta.",
+   "formula": "Livello 0 - Nessun meccanismo di autenticazione in atto. Livello 1 - Ci sono meccanismi di risposta semplici e non è richiesta una verifica dell’identità. Livello 2 - È richiesta l'autenticazione remota a singolo fattore; in questo caso, l'autenticazione ha successo se il richiedente dimostra il possesso del token di autenticazione attraverso un protocollo sicuro di autenticazione. Livello 3 - Ci sono meccanismi di autenticazione a più fattori. Le verifiche dei token di autenticazione vengono effettuate attraverso un protocollo crittografico. Livello 4 - È richiesta l’autenticazione a più fattori con un token crittografico hardware.",
+   "value": "0 ≤ integer ≤ 4",
+   "unit": "(level)",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "ge (>=)",
+   "source": "EU FP7 A4Cloud",
+   "ccm_v301": [
+    "IAM-01",
+    "IAM-02",
+    "IAM-12"
+   ],
+   "nist_800_53_r4": [],
+   "threat": "Weak Identity, Credential & Access Management"
+  },
+  {
+   "seq": 14,
+   "name": "Number of privacy incidents",
+   "page": 125,
+   "description_it": "Questa metrica fornisce il numero di incidenti sulla privacy e le violazioni che si sono verificate in un dato periodo di tempo.",
+   "formula": "Numero di incidenti sulla privacy e violazioni nel corso di un dato periodo",
+   "value": "integer > 0",
+   "unit": "(incidents)",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "le (<=)",
+   "source": "EU FP7 A4Cloud",
+   "ccm_v301": [
+    "SEF-04",
+    "STA-05"
+   ],
+   "nist_800_53_r4": [],
+   "threat": "Data Breaches"
+  },
+  {
+   "seq": 15,
+   "name": "Type of incident notification",
+   "page": 126,
+   "description_it": "Questa metrica descrive la qualità delle procedure di notifica dopo un incidente o una violazione della privacy.",
+   "formula": "Livello 0 - Nessuna notifica di incidenti sulla privacy viene inviata. Livello 1 - Notifica generale, di solito come un avviso pubblico. Gli utenti interessati potrebbero non essere a conoscenza dell'incidente. Livello 2 - La notifica è inviata ad ogni utente interessato. Livello 3 - Sono utilizzate delle procedure per l'accesso ai dati in modo automatizzato, compreso il caso di accesso negato.",
+   "value": "0 ≤ integer ≤ 3",
+   "unit": "(level)",
+   "default": "n/a",
+   "min": null,
+   "max": null,
+   "operator": "ge (>=)",
+   "source": "EU FP7 A4Cloud",
+   "ccm_v301": [
+    "SEF-04",
+    "STA-05"
+   ],
+   "nist_800_53_r4": [],
+   "threat": "Data Breaches"
+  },
+  {
+   "seq": 16,
+   "name": "M1-Level of Redundancy",
+   "page": 126,
+   "description_it": "Questa metrica imposta il numero di repliche del Web container. Ad esempio, per il livello di ridondanza = 3, SPECS assicura che ci sono almeno tre contenitori Web in esecuzione.",
+   "formula": "",
+   "value": "integer > 0 (M1 ≥ M2)",
+   "unit": "n/a",
+   "default": "1",
+   "min": null,
+   "max": null,
+   "operator": "ge (≥)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "BCR-01"
+   ],
+   "nist_800_53_r4": [
+    "CP-6",
+    "CP-7",
+    "CP-9",
+    "CP-10",
+    "SC-5",
+    "SC-22",
+    "SC-36",
+    "SA-2",
+    "SI-13"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 17,
+   "name": "M2-Level of Diversity",
+   "page": 127,
+   "description_it": "Questa metrica imposta il numero di tipologie di Web container disponibili sulle VM di destinazione. Ad esempio, per un livello = 2, SPECS garantisce che ci sono almeno due diversi tipi di container Web disponibili.",
+   "formula": "",
+   "value": "integer > 0 (M2 ≤ M1)",
+   "unit": "n/a",
+   "default": "1",
+   "min": null,
+   "max": null,
+   "operator": "ge (≥)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "BCR-01"
+   ],
+   "nist_800_53_r4": [
+    "SC-23"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 18,
+   "name": "M3-TLS Cryptographic Strength",
+   "page": 128,
+   "description_it": "Si tratta di una misura del numero atteso di operazioni necessarie per rompere un meccanismo crittografico. I valori di livello (1-8) si basano sulle raccomandazioni ECRYPT II.",
+   "formula": "LEVEL1: attacchi \"in tempo reale\" da parte di individui. LEVEL2: Protezione molto a breve termine contro le piccole organizzazioni. Non dovrebbe essere usato per la riservatezza nei nuovi sistemi. LEVEL3: protezione a breve termine contro le organizzazioni intermedie, a medio termine invece contro le piccole organizzazioni. LEVEL4: Protezione molto a breve termine nei confronti delle agenzie, a lungo termine contro le piccole organizzazioni. LEVEL5: livello standard. LEVEL6: protezione a medio termine. LEVEL7: Protezione di lunga durata. LEVEL8: Protezione massima.",
+   "value": "1 ≤ integer ≤ 8",
+   "unit": "(level)",
+   "default": "7",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "EKM-01"
+   ],
+   "nist_800_53_r4": [
+    "SC-13"
+   ],
+   "threat": "Sensitive Data Exposure"
+  },
+  {
+   "seq": 19,
+   "name": "M4-Forward Secrecy",
+   "page": 128,
+   "description_it": "Si tratta della proprietà che una chiave di sessione derivata da un insieme di chiavi a lungo termine non può essere compromessa se una di queste viene compromessa in futuro.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "yes",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "EKM-03"
+   ],
+   "nist_800_53_r4": [
+    "SC-12"
+   ],
+   "threat": "Broken Authentication and Session Management"
+  },
+  {
+   "seq": 20,
+   "name": "M6-HTTP to HTTPS Redirects",
+   "page": 129,
+   "description_it": "È il requisito più comune alla maggior parte dei server e assicura che le connessioni sono provenienti da client che utilizzano SSL.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "yes",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "EKM-03"
+   ],
+   "nist_800_53_r4": [
+    "SC-8"
+   ],
+   "threat": "Sniffing Storage Traffic"
+  },
+  {
+   "seq": 21,
+   "name": "M7-Secure Cookies Forced",
+   "page": 130,
+   "description_it": "Si tratta di una misura che consente l'uso di cookie protetti.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "yes",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "EKM-03"
+   ],
+   "nist_800_53_r4": [
+    "SC-29"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 22,
+   "name": "M10-Certificate Pinning",
+   "page": 130,
+   "description_it": "Definisce un nuovo header HTTP che permette di determinare quali informazioni sulla chiave pubblica del soggetto sono presenti in una catena di certificati, nelle future connessioni TLS/SSL.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "no",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "IAM-09"
+   ],
+   "nist_800_53_r4": [
+    "SC-17"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 23,
+   "name": "M13-Scanning Frequency - Basic Scan",
+   "page": 131,
+   "description_it": "Questa metrica imposta la frequenza della scansione di vulnerabilità del software. Ad esempio, per una Frequenza pari a 24h, SPECS assicura che la scansione delle vulnerabilità software sarà eseguita almeno una volta al giorno.",
+   "formula": "",
+   "value": "integer > 0",
+   "unit": "hours",
+   "default": "24",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "TVM-02"
+   ],
+   "nist_800_53_r4": [
+    "CA-7",
+    "RA-5"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 24,
+   "name": "M14-List Update Frequency",
+   "page": 131,
+   "description_it": "Questa metrica imposta la frequenza degli aggiornamenti della lista delle vulnerabilità note dai database OVAL / NVD. Ad esempio, per una Frequenza di aggiornamento = 12h, SPECS garantisce che l'elenco sarà aggiornato almeno una volta ogni 12 ore.",
+   "formula": "",
+   "value": "integer > 0",
+   "unit": "hours",
+   "default": "24",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "TVM-02"
+   ],
+   "nist_800_53_r4": [
+    "CA-7(3)",
+    "RA-5(1)"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 25,
+   "name": "M17-Write-Serializability",
+   "page": 132,
+   "description_it": "Questa metrica garantisce che qualsiasi violazione (scrittura) ai dati memorizzati verrà rilevata in un determinato periodo di tempo. In caso di violazione, si verrà informati e il sistema sarà ripristinato allo stato precedente.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "yes",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "IVS-02",
+    "BCR-01",
+    "BCR-11"
+   ],
+   "nist_800_53_r4": [
+    "CP-2(4)",
+    "CP-2(6)",
+    "CP-6(1)",
+    "CP-9",
+    "CP-9(6)",
+    "CP-10",
+    "SI-7",
+    "SI-7(1)",
+    "SI-7(2)",
+    "SI-7(5)"
+   ],
+   "threat": "Data Breaches"
+  },
+  {
+   "seq": 26,
+   "name": "M18-Read-Freshness",
+   "page": 133,
+   "description_it": "Questa metrica garantisce che qualsiasi violazione (lettura) ai dati memorizzati verrà rilevata in un determinato periodo di tempo. In caso di violazione, si verrà informati e il sistema sarà ripristinato allo stato precedente.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "yes",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "AIS-03",
+    "BCR-01",
+    "BCR-11"
+   ],
+   "nist_800_53_r4": [
+    "CP-2(4)",
+    "CP-2(6)",
+    "CP-6(1)",
+    "CP-9",
+    "CP-9(6)",
+    "CP-10",
+    "SI-7",
+    "SI-7(1)",
+    "SI-7(2)",
+    "SI-7(5)"
+   ],
+   "threat": "Data Breaches"
+  },
+  {
+   "seq": 27,
+   "name": "M19-Client-side Encryption Certification",
+   "page": 133,
+   "description_it": "Questa metrica garantisce che il componente E2EE disponibile presso l'indirizzo fornito è certificato e garantisce la sicurezza della crittografia.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "yes",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "EKM-01",
+    "EKM-03"
+   ],
+   "nist_800_53_r4": [
+    "SC-12",
+    "SC-13"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 28,
+   "name": "M22-Scanning Frequency - Extended Scan",
+   "page": 134,
+   "description_it": "Questa metrica imposta la frequenza della scansione di vulnerabilità estesa. Ad esempio, per una frequenza di scansione estesa = 48h, SPECS assicura che la scansione delle vulnerabilità software verrà eseguita almeno una volta ogni due giorni. La scansione viene eseguita con due scanner e i due rapporti di scansione saranno uniti.",
+   "formula": "",
+   "value": "integer > 0",
+   "unit": "hours",
+   "default": "24",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "TVM-02"
+   ],
+   "nist_800_53_r4": [
+    "CA-7",
+    "RA-5"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 29,
+   "name": "M23-Up Report Frequency",
+   "page": 134,
+   "description_it": "Questa metrica imposta la frequenza dei controlli per gli aggiornamenti e gli upgrade delle librerie vulnerabili installate. Al momento dell'attuazione, SPECS genera una lista di vulnerabilità, esegue la scansione di vulnerabilità del sistema, e genera dei report. Poi verifica periodicamente la disponibilità di aggiornamenti e di upgrade delle librerie per le quali sono state rilevate vulnerabilità.",
+   "formula": "",
+   "value": "integer > 0",
+   "unit": "hours",
+   "default": "24",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "TVM-02"
+   ],
+   "nist_800_53_r4": [
+    "CA-7",
+    "RA-5"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 30,
+   "name": "M24-Penetration Testing Activated",
+   "page": 135,
+   "description_it": "Questa metrica attiva l'attività di penetration testing.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "yes",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU FP7 SPECS",
+   "ccm_v301": [
+    "TVM-02"
+   ],
+   "nist_800_53_r4": [
+    "CA-8"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 31,
+   "name": "Personal data disclosure",
+   "page": 136,
+   "description_it": "Capacità di un fornitore di correlare le informazioni sensibili memorizzate per le persone a cui queste appartengono.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "yes",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU H2020 MUSA",
+   "ccm_v301": [],
+   "nist_800_53_r4": [
+    "SI-4",
+    "SI-4(16)",
+    "AU-6(5)"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 32,
+   "name": "Application response time",
+   "page": 136,
+   "description_it": "Il tempo medio (in millisecondi) per rispondere a una richiesta specifica.",
+   "formula": "",
+   "value": "integer > 0",
+   "unit": "milliseconds",
+   "default": "1",
+   "min": "1",
+   "max": "100",
+   "operator": "le (<=)",
+   "source": "EU H2020 MUSA",
+   "ccm_v301": [],
+   "nist_800_53_r4": [
+    "AC-24",
+    "SI-4(7)"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 33,
+   "name": "Resiliance to attacks",
+   "page": 137,
+   "description_it": "L'applicazione dovrebbe essere tollerante agli attacchi.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "yes",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU H2020 MUSA",
+   "ccm_v301": [
+    "IVS-13"
+   ],
+   "nist_800_53_r4": [
+    "AT-2",
+    "AT-3",
+    "CA-8",
+    "IR-4",
+    "RA-5",
+    "SA-8",
+    "SA-14",
+    "SA-13",
+    "SC-5"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 34,
+   "name": "Data encryption",
+   "page": 137,
+   "description_it": "Il meccanismo di crittografia controlla se le informazioni che vengono inviate/ i dati memorizzati nel cloud storage sono criptati. Controlla anche la percentuale dei dati criptati presenti nell'infrastruttura cloud.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "yes",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU H2020 MUSA",
+   "ccm_v301": [
+    "MOS-11",
+    "EKM-03",
+    "EKM-04"
+   ],
+   "nist_800_53_r4": [
+    "SC-8",
+    "SC-28"
+   ],
+   "threat": "Sensitive Data Exposure"
+  },
+  {
+   "seq": 35,
+   "name": "Vulnerability and malware",
+   "page": 138,
+   "description_it": "L'applicazione fornisce la data e l'ora dell'ultima scansione di malware e vulnerabilità, così come il numero di malware e vulnerabilità trovati durante la scansione.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "yes",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU H2020 MUSA",
+   "ccm_v301": [
+    "MOS-01",
+    "TVM-01"
+   ],
+   "nist_800_53_r4": [
+    "RA-5",
+    "RA-5(6)"
+   ],
+   "threat": null
+  },
+  {
+   "seq": 36,
+   "name": "SQL injection",
+   "page": 138,
+   "description_it": "Monitorando le query, è possibile identificare i tentativi di SQL injection.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "yes",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU H2020 MUSA",
+   "ccm_v301": [],
+   "nist_800_53_r4": [
+    "SI-15"
+   ],
+   "threat": "Injection"
+  },
+  {
+   "seq": 37,
+   "name": "Database activity monitoring",
+   "page": 139,
+   "description_it": "Monitora l'attività degli utenti privilegiati nei database e riconosce un comportamento anomalo.",
+   "formula": "",
+   "value": "yes / no",
+   "unit": "n/a",
+   "default": "yes",
+   "min": null,
+   "max": null,
+   "operator": "eq (=)",
+   "source": "EU H2020 MUSA",
+   "ccm_v301": [],
+   "nist_800_53_r4": [
+    "SI-4",
+    "SI-4(20)"
+   ],
+   "threat": "Over-privileged application and accounts"
+  }
+ ]
+}

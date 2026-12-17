@@ -1,0 +1,301 @@
+{
+ "_meta": {
+  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; licenza del contenuto: non specificata nella tesi (NON TROVATO) -> uso interno/da verificare",
+  "pages": "108-115 (App. B1)",
+  "count_threats": 28,
+  "count_pairs": 123
+ },
+ "mapping": [
+  {
+   "threat": "Account Hijacking",
+   "stride": "SPOOFING",
+   "control_ids": [
+    "SC-23",
+    "SC-23(1)",
+    "SC-23(3)",
+    "SC-23(5)"
+   ]
+  },
+  {
+   "threat": "Advanced Persistent Threats (APTs)",
+   "stride": "REPUDIATION",
+   "control_ids": [
+    "SC-30(3)",
+    "SI-14",
+    "CA-7",
+    "CA-7(3)",
+    "CA-8",
+    "RA-5",
+    "RA-5(1)"
+   ]
+  },
+  {
+   "threat": "Broken Authentication and Session Management",
+   "stride": "SPOOFING",
+   "control_ids": [
+    "IA-5",
+    "IA-5(1)",
+    "IA-5(2)",
+    "IA-5(3)",
+    "IA-5(4)",
+    "IA-5(5)",
+    "IA-5(6)",
+    "IA-5(7)",
+    "IA-5(8)",
+    "IA-5(9)",
+    "IA-5(10)",
+    "IA-5(11)",
+    "IA-5(12)",
+    "IA-5(13)",
+    "IA-5(14)",
+    "IA-5(15)",
+    "SC-23",
+    "SC-23(1)",
+    "SC-23(3)",
+    "SC-23(5)",
+    "CA-8",
+    "RA-5",
+    "RA-5(1)"
+   ]
+  },
+  {
+   "threat": "Cross-Site Request Forgery (CSRF)",
+   "stride": "TAMPERING",
+   "control_ids": [
+    "SI-4"
+   ]
+  },
+  {
+   "threat": "Cross-Site Scripting (XSS)",
+   "stride": "TAMPERING",
+   "control_ids": [
+    "SI-10",
+    "SI-10(1)",
+    "SI-10(2)",
+    "SI-10(3)",
+    "SI-10(4)",
+    "SI-10(5)",
+    "CA-8",
+    "RA-5",
+    "RA-5(1)"
+   ]
+  },
+  {
+   "threat": "Data Breaches",
+   "stride": "INFORMATION DISCLOSURE",
+   "control_ids": [
+    "SC-28",
+    "SC-28(1)",
+    "SC-28(2)"
+   ]
+  },
+  {
+   "threat": "Denial of Service",
+   "stride": "DENIAL OF SERVICE",
+   "control_ids": [
+    "SC-5",
+    "SC-5(3)"
+   ]
+  },
+  {
+   "threat": "Injection",
+   "stride": "TAMPERING",
+   "control_ids": [
+    "SI-15",
+    "SI-10",
+    "SI-10(1)",
+    "SI-10(2)",
+    "SI-10(3)",
+    "SI-10(4)",
+    "SI-10(5)",
+    "CA-8",
+    "RA-5",
+    "RA-5(1)"
+   ]
+  },
+  {
+   "threat": "Insecure Direct Object References",
+   "stride": "INFORMATION DISCLOSURE",
+   "control_ids": [
+    "SC-8",
+    "SC-8(2)",
+    "SC-8(4)",
+    "CA-8",
+    "RA-5",
+    "RA-5(1)"
+   ]
+  },
+  {
+   "threat": "Man in the Middle attack",
+   "stride": "SPOOFING",
+   "control_ids": [
+    "SC-23",
+    "IA-2(13)"
+   ]
+  },
+  {
+   "threat": "Missing Function Level Access Control",
+   "stride": "ELEVATION OF PRIVILEGES",
+   "control_ids": [
+    "AC-6(1)",
+    "CA-8"
+   ]
+  },
+  {
+   "threat": "Over-privileged application and accounts",
+   "stride": "ELEVATION OF PRIVILEGES",
+   "control_ids": [
+    "AC-6",
+    "CA-8",
+    "RA-5",
+    "RA-5(1)"
+   ]
+  },
+  {
+   "threat": "Sensitive Data Exposure",
+   "stride": "SPOOFING",
+   "control_ids": [
+    "SC-23",
+    "SC-23(1)",
+    "SC-23(3)",
+    "SC-23(5)"
+   ]
+  },
+  {
+   "threat": "Unauthorized access to admin interface",
+   "stride": "ELEVATION OF PRIVILEGES",
+   "control_ids": [
+    "AC-6",
+    "AC-6(1)",
+    "AC-6(3)",
+    "AC-6(5)",
+    "CA-7",
+    "CA-7(3)",
+    "CA-8",
+    "RA-5",
+    "RA-5(1)"
+   ]
+  },
+  {
+   "threat": "Unvalidated Redirects and Forwards",
+   "stride": "TAMPERING",
+   "control_ids": [
+    "SC-7",
+    "SC-7(8)",
+    "SC-7(10)"
+   ]
+  },
+  {
+   "threat": "Weak Identity, Credential & Access Management",
+   "stride": "INFORMATION DISCLOSURE",
+   "control_ids": [
+    "SC-12",
+    "SC-12(1)",
+    "SC-12(2)",
+    "SC-12(3)",
+    "SC-13",
+    "SC-17",
+    "CA-7",
+    "CA-7(3)",
+    "CA-8",
+    "RA-5",
+    "RA-5(1)"
+   ]
+  },
+  {
+   "threat": "Sniffing Storage Traffic",
+   "stride": "TAMPERING",
+   "control_ids": [
+    "SC-8",
+    "SC-7",
+    "SC-10",
+    "SC-28"
+   ]
+  },
+  {
+   "threat": "Snooping on Buffer Cache",
+   "stride": "TAMPERING",
+   "control_ids": [
+    "SC-4"
+   ]
+  },
+  {
+   "threat": "Snooping on Deleted Storage Blocks",
+   "stride": "TAMPERING",
+   "control_ids": [
+    "MP-6"
+   ]
+  },
+  {
+   "threat": "Snooping on Deallocated Memory",
+   "stride": "TAMPERING",
+   "control_ids": [
+    "SC-4",
+    "SI-16"
+   ]
+  },
+  {
+   "threat": "File System Profiling",
+   "stride": "TAMPERING",
+   "control_ids": [
+    "SC-3",
+    "AC-4(6)"
+   ]
+  },
+  {
+   "threat": "Modifying Metadata",
+   "stride": "TAMPERING",
+   "control_ids": [
+    "AC-4(6)"
+   ]
+  },
+  {
+   "threat": "Subversion Attacks",
+   "stride": "TAMPERING",
+   "control_ids": [
+    "SC-3",
+    "SC-29(1)",
+    "SC-39"
+   ]
+  },
+  {
+   "threat": "Exhausting Log, Data and Metadata Space",
+   "stride": "DENIAL OF SERVICE",
+   "control_ids": [
+    "MP-8"
+   ]
+  },
+  {
+   "threat": "Creating Redundant Versions",
+   "stride": "DENIAL OF SERVICE",
+   "control_ids": [
+    "CP-9",
+    "CP-9(3)",
+    "CP-9(5)"
+   ]
+  },
+  {
+   "threat": "Exhausting File Handles",
+   "stride": "DENIAL OF SERVICE",
+   "control_ids": [
+    "SC-5(2)"
+   ]
+  },
+  {
+   "threat": "Deletion of Data",
+   "stride": "DENIAL OF SERVICE",
+   "control_ids": [
+    "AU-9",
+    "AU-9(5)"
+   ]
+  },
+  {
+   "threat": "Storage Device Masquerading",
+   "stride": "SPOOFING",
+   "control_ids": [
+    "CA-9",
+    "MP-5"
+   ]
+  }
+ ]
+}

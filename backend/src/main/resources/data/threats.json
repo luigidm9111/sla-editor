@@ -1,0 +1,1220 @@
+{
+ "_meta": {
+  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; licenza del contenuto: non specificata nella tesi (NON TROVATO) -> uso interno/da verificare",
+  "pages": "43-49 (descrizioni), 50-53 (tipo componente/STRIDE/condition), 108-115 (Appendice B1 mappatura controlli)",
+  "note": "owasp_top10_2013 e dedotto dal nome (fig.2 p.20); null = non in Top10 2013. Condition vuota in tesi => NON TROVATO.",
+  "anomalies": [
+   "AC-6 in B1 e etichettato \"SEPARATION OF DUTIES\" (p.112-113), in NIST rev4 AC-6 = Least Privilege (SoD e AC-5)",
+   "Sensitive Data Exposure e classificata SPOOFING in tesi (p.51)"
+  ]
+ },
+ "threats": [
+  {
+   "seq": 1,
+   "name": "Account Hijacking",
+   "stride": "SPOOFING",
+   "component_types": [
+    "custom web app",
+    "external software as service"
+   ],
+   "condition_it": "Se il componente gestisce gli account utente.",
+   "description_it": "Nell’Account Hijacking (dirottamento dell’account), un hacker utilizza un account compromesso per impersonare il proprietario. In genere questo attacco si realizza attraverso l'ingegneria sociale, il phishing, l'invio di email contraffatte all’utente, cercando di indovinare la password o con altre tattiche di hacking. In molti casi, il risultato di un dirottamento è che l'hacker avrà l’accesso completo al sistema ed eventualmente ad altri sistemi connessi nella stessa rete. Inoltre la violazione può estendersi ad altri servizi, come le reti finanziarie e i social, a causa del riutilizzo della stessa password in servizi diversi.",
+   "pages": {
+    "description": 43,
+    "component_table": 50,
+    "controls": [
+     108
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "SC-23",
+     "name_in_thesis": "SESSION AUTHENTICITY",
+     "nist_title_official": "Session Authenticity"
+    },
+    {
+     "id": "SC-23(1)",
+     "name_in_thesis": "SESSION AUTHENTICITY | INVALIDATE SESSION IDENTIFIERS AT LOGOUT",
+     "nist_title_official": "Invalidate Session Identifiers at Logout"
+    },
+    {
+     "id": "SC-23(3)",
+     "name_in_thesis": "SESSION AUTHENTICITY | UNIQUE SESSION IDENTIFIERS WITH RANDOMIZATION",
+     "nist_title_official": "Unique Session Identifiers with Randomization"
+    },
+    {
+     "id": "SC-23(5)",
+     "name_in_thesis": "SESSION AUTHENTICITY | ALLOWED CERTIFICATE AUTHORITIES",
+     "nist_title_official": "Allowed Certificate Authorities"
+    }
+   ]
+  },
+  {
+   "seq": 2,
+   "name": "Advanced Persistent Threats (APTs)",
+   "stride": "REPUDIATION",
+   "component_types": [
+    "custom web app"
+   ],
+   "condition_it": "Se il servizio ha uno stato e risorse computazionali",
+   "description_it": "Un APT è un attacco in cui un utente non autorizzato guadagna l'accesso all’infrastruttura senza che nessuno se ne accorga. L'intenzione di un attacco APT è quello di rubare dati ed eludere il rilevamento, piuttosto che causare danni alla rete o organizzazione. Gli attacchi APT di solito vengono realizzato verso le organizzazioni che operano in settori con informazioni di alto valore, come la difesa nazionale, la produzione, medicina, scienza, e finanza.",
+   "pages": {
+    "description": 44,
+    "component_table": 50,
+    "controls": [
+     108
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "SC-30(3)",
+     "name_in_thesis": "CONCEALMENT AND MISDIRECTION | CHANGE PROCESSING / STORAGE LOCATIONS",
+     "nist_title_official": "Change Processing / Storage Locations"
+    },
+    {
+     "id": "SI-14",
+     "name_in_thesis": "NON-PERSISTENCE",
+     "nist_title_official": "Non-persistence"
+    },
+    {
+     "id": "CA-7",
+     "name_in_thesis": "CONTINUOUS MONITORING",
+     "nist_title_official": "Continuous Monitoring"
+    },
+    {
+     "id": "CA-7(3)",
+     "name_in_thesis": "CONTINUOUS MONITORING | TREND ANALYSES",
+     "nist_title_official": "Trend Analyses"
+    },
+    {
+     "id": "CA-8",
+     "name_in_thesis": "PENETRATION TESTING",
+     "nist_title_official": "Penetration Testing"
+    },
+    {
+     "id": "RA-5",
+     "name_in_thesis": "VULNERABILITY SCANNING",
+     "nist_title_official": "Vulnerability Scanning"
+    },
+    {
+     "id": "RA-5(1)",
+     "name_in_thesis": "VULNERABILITY SCANNING | UPDATE TOOL CAPABILITY",
+     "nist_title_official": "Update Tool Capability"
+    }
+   ]
+  },
+  {
+   "seq": 3,
+   "name": "Broken Authentication and Session Management",
+   "stride": "SPOOFING",
+   "component_types": [
+    "custom web app",
+    "storage as service"
+   ],
+   "condition_it": "Se i servizi sono offerti in sessioni",
+   "description_it": "Le credenziali di autenticazione e i “session token” spesso non sono adeguatamente difesi. Un “session token” è un identificatore univoco, solitamente prodotto nella forma di un valore di hash, che viene generato ed inviato dal server al client in modo tale da stabilire la corrente sessione di lavoro. Il client memorizza ed invia il token come un cookie HTTP trasmettendolo come parametro nelle query GET e POST. Un aggressore può sfruttare le “lacune” nella gestione di questi dati per modificare password, chiavi od assumere identità altrui.",
+   "pages": {
+    "description": 44,
+    "component_table": 50,
+    "controls": [
+     108,
+     109,
+     110
+    ]
+   },
+   "owasp_top10_2013": "A2",
+   "controls": [
+    {
+     "id": "IA-5",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT",
+     "nist_title_official": "Authenticator Management"
+    },
+    {
+     "id": "IA-5(1)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | PASSWORD-BASED AUTHENTICATION",
+     "nist_title_official": "Password-based Authentication"
+    },
+    {
+     "id": "IA-5(2)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | PKI-BASED AUTHENTICATION",
+     "nist_title_official": "Pki-based Authentication"
+    },
+    {
+     "id": "IA-5(3)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | IN-PERSON OR TRUSTED THIRD-PARTY REGISTRATION",
+     "nist_title_official": "In-person or Trusted Third-party Registration"
+    },
+    {
+     "id": "IA-5(4)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | AUTOMATED SUPPORT FOR PASSWORD STRENGTH DETERMINATION",
+     "nist_title_official": "Automated Support for Password Strength Determination"
+    },
+    {
+     "id": "IA-5(5)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | CHANGE AUTHENTICATORS PRIOR TO DELIVERY",
+     "nist_title_official": "Change Authenticators Prior to Delivery"
+    },
+    {
+     "id": "IA-5(6)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | PROTECTION OF AUTHENTICATORS",
+     "nist_title_official": "Protection of Authenticators"
+    },
+    {
+     "id": "IA-5(7)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | NO EMBEDDED UNENCRYPTED STATIC AUTHENTICATORS",
+     "nist_title_official": "No Embedded Unencrypted Static Authenticators"
+    },
+    {
+     "id": "IA-5(8)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | MULTIPLE INFORMATION SYSTEM ACCOUNTS",
+     "nist_title_official": "Multiple Information System Accounts"
+    },
+    {
+     "id": "IA-5(9)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | CROSS-ORGANIZATION CREDENTIAL MANAGEMENT",
+     "nist_title_official": "Cross-organization Credential Management"
+    },
+    {
+     "id": "IA-5(10)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | DYNAMIC CREDENTIAL ASSOCIATION",
+     "nist_title_official": "Dynamic Credential Association"
+    },
+    {
+     "id": "IA-5(11)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | HARDWARE TOKEN-BASED AUTHENTICATION",
+     "nist_title_official": "Hardware Token-based Authentication"
+    },
+    {
+     "id": "IA-5(12)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | BIOMETRIC-BASED AUTHENTICATION",
+     "nist_title_official": "Biometric-based Authentication"
+    },
+    {
+     "id": "IA-5(13)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | EXPIRATION OF CACHED AUTHENTICATORS",
+     "nist_title_official": "Expiration of Cached Authenticators"
+    },
+    {
+     "id": "IA-5(14)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | MANAGING CONTENT OF PKI TRUST STORES",
+     "nist_title_official": "Managing Content of PKI Trust Stores"
+    },
+    {
+     "id": "IA-5(15)",
+     "name_in_thesis": "AUTHENTICATOR MANAGEMENT | FICAM-APPROVED PRODUCTS AND SERVICES",
+     "nist_title_official": "Ficam-approved Products and Services"
+    },
+    {
+     "id": "SC-23",
+     "name_in_thesis": "SESSION AUTHENTICITY",
+     "nist_title_official": "Session Authenticity"
+    },
+    {
+     "id": "SC-23(1)",
+     "name_in_thesis": "SESSION AUTHENTICITY | INVALIDATE SESSION IDENTIFIERS AT LOGOUT",
+     "nist_title_official": "Invalidate Session Identifiers at Logout"
+    },
+    {
+     "id": "SC-23(3)",
+     "name_in_thesis": "SESSION AUTHENTICITY | UNIQUE SESSION IDENTIFIERS WITH RANDOMIZATION",
+     "nist_title_official": "Unique Session Identifiers with Randomization"
+    },
+    {
+     "id": "SC-23(5)",
+     "name_in_thesis": "SESSION AUTHENTICITY | ALLOWED CERTIFICATE AUTHORITIES",
+     "nist_title_official": "Allowed Certificate Authorities"
+    },
+    {
+     "id": "CA-8",
+     "name_in_thesis": "PENETRATION TESTING",
+     "nist_title_official": "Penetration Testing"
+    },
+    {
+     "id": "RA-5",
+     "name_in_thesis": "VULNERABILITY SCANNING",
+     "nist_title_official": "Vulnerability Scanning"
+    },
+    {
+     "id": "RA-5(1)",
+     "name_in_thesis": "VULNERABILITY SCANNING | UPDATE TOOL CAPABILITY",
+     "nist_title_official": "Update Tool Capability"
+    }
+   ]
+  },
+  {
+   "seq": 4,
+   "name": "Cross-Site Request Forgery (CSRF)",
+   "stride": "TAMPERING",
+   "component_types": [
+    "custom web app",
+    "external software as service",
+    "storage as service"
+   ],
+   "condition_it": "Se il componente espone dati che possono essere originati dal cliente",
+   "description_it": "Si tratta di un attacco che si concretizza inviando ad una applicazione web delle richieste e sfruttando le autorizzazioni di un utente “trusted”, ad esempio una persona che abbia effettuato il login su un determinato sito web.",
+   "pages": {
+    "description": 44,
+    "component_table": 50,
+    "controls": [
+     110
+    ]
+   },
+   "owasp_top10_2013": "A8",
+   "controls": [
+    {
+     "id": "SI-4",
+     "name_in_thesis": "INFORMATION SYSTEM MONITORING",
+     "nist_title_official": "Information System Monitoring"
+    }
+   ]
+  },
+  {
+   "seq": 5,
+   "name": "Cross-Site Scripting (XSS)",
+   "stride": "TAMPERING",
+   "component_types": [
+    "custom web app",
+    "external software as service"
+   ],
+   "condition_it": "Se gli input degli utenti sono oggetto di valutazione",
+   "description_it": "Una vulnerabilità XSS si presenta nel momento in cui un’applicazione prende in carico i dati ricevuti in ingresso reinviandoli poi al browser web senza operare una validazione dell’input o senza codificarlo in alcun modo. I malintenzionati possono sfruttare falle XSS per eseguire script nocivi attraverso il browser web dell’utente, sottraendo dati di autenticazione, invocando il download di malware e modificando porzioni del sito web visitato.",
+   "pages": {
+    "description": 44,
+    "component_table": 50,
+    "controls": [
+     110,
+     111
+    ]
+   },
+   "owasp_top10_2013": "A3",
+   "controls": [
+    {
+     "id": "SI-10",
+     "name_in_thesis": "INFORMATION INPUT VALIDATION",
+     "nist_title_official": "Information Input Validation"
+    },
+    {
+     "id": "SI-10(1)",
+     "name_in_thesis": "INFORMATION INPUT VALIDATION | MANUAL OVERRIDE CAPABILITY",
+     "nist_title_official": "Manual Override Capability"
+    },
+    {
+     "id": "SI-10(2)",
+     "name_in_thesis": "INFORMATION INPUT VALIDATION | REVIEW / RESOLUTION OF ERRORS",
+     "nist_title_official": "Review / Resolution of Errors"
+    },
+    {
+     "id": "SI-10(3)",
+     "name_in_thesis": "INFORMATION INPUT VALIDATION | PREDICTABLE BEHAVIOR",
+     "nist_title_official": "Predictable Behavior"
+    },
+    {
+     "id": "SI-10(4)",
+     "name_in_thesis": "INFORMATION INPUT VALIDATION | REVIEW / TIMING INTERACTIONS",
+     "nist_title_official": "Review / Timing Interactions"
+    },
+    {
+     "id": "SI-10(5)",
+     "name_in_thesis": "INFORMATION INPUT VALIDATION | RESTRICT INPUTS TO TRUSTED SOURCES AND APPROVED FORMATS",
+     "nist_title_official": "Restrict Inputs to Trusted Sources and Approved Formats"
+    },
+    {
+     "id": "CA-8",
+     "name_in_thesis": "PENETRATION TESTING",
+     "nist_title_official": "Penetration Testing"
+    },
+    {
+     "id": "RA-5",
+     "name_in_thesis": "VULNERABILITY SCANNING",
+     "nist_title_official": "Vulnerability Scanning"
+    },
+    {
+     "id": "RA-5(1)",
+     "name_in_thesis": "VULNERABILITY SCANNING | UPDATE TOOL CAPABILITY",
+     "nist_title_official": "Update Tool Capability"
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "name": "Data Breaches",
+   "stride": "INFORMATION DISCLOSURE",
+   "component_types": [
+    "custom web app",
+    "external software as service",
+    "storage as service"
+   ],
+   "condition_it": "Se il componente ospita dati sensibili",
+   "description_it": "Un data breaches è un incidente in cui dati protetti sono potenzialmente stati letti, rubati o utilizzati da un individuo non autorizzato. Queste violazioni possono coinvolgere le informazioni personali di salute (PHI), dati personali (PII), segreti commerciali e proprietà intellettuali.",
+   "pages": {
+    "description": 44,
+    "component_table": 50,
+    "controls": [
+     111
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "SC-28",
+     "name_in_thesis": "PROTECTION OF INFORMATION AT REST",
+     "nist_title_official": "Protection of Information at Rest"
+    },
+    {
+     "id": "SC-28(1)",
+     "name_in_thesis": "PROTECTION OF INFORMATION AT REST | CRYPTOGRAPHIC PROTECTION",
+     "nist_title_official": "Cryptographic Protection"
+    },
+    {
+     "id": "SC-28(2)",
+     "name_in_thesis": "PROTECTION OF INFORMATION AT REST | OFF-LINE STORAGE",
+     "nist_title_official": "Off-line Storage"
+    }
+   ]
+  },
+  {
+   "seq": 7,
+   "name": "Denial of Service",
+   "stride": "DENIAL OF SERVICE",
+   "component_types": [
+    "custom web app",
+    "external software as service",
+    "storage as service"
+   ],
+   "condition_it": "Se il componente espone servizi",
+   "description_it": "DoS e DDoS (Distributed Denial of Service) sono entrambi attacchi che mirano letteralmente alla negazione di un qualsiasi servizio. Gli attaccanti lavorano richiedendo al server più risorse di quante ne abbia effettivamente a disposizione. Nel caso DoS, l’attacco proviene da un singolo dispositivo, al contrario il DDoS è distribuito e pertanto si basa sulla collaborazione di più dispositivi.",
+   "pages": {
+    "description": 45,
+    "component_table": 50,
+    "controls": [
+     111
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "SC-5",
+     "name_in_thesis": "DENIAL OF SERVICE PROTECTION",
+     "nist_title_official": "Denial of Service Protection"
+    },
+    {
+     "id": "SC-5(3)",
+     "name_in_thesis": "DENIAL OF SERVICE PROTECTION | DETECTION / MONITORING",
+     "nist_title_official": "Detection / Monitoring"
+    }
+   ]
+  },
+  {
+   "seq": 8,
+   "name": "Injection",
+   "stride": "TAMPERING",
+   "component_types": [
+    "custom web app",
+    "storage as service"
+   ],
+   "condition_it": "Se gli input degli utenti sono oggetto di valutazione",
+   "description_it": "Si chiama “SQL injection” una particolare pratica di hacking che mira a colpire le applicazioni web che si appoggiano a DBMS (Database Management System) (ad esempio, MySQL, SQL Server, Oracle, Access e così via) per la memorizzazione e la gestione di dati. L'attacco si concretizza quando l'aggressore riesce ad inviare, semplicemente usando il browser, una query SQL arbitraria all'applicazione web. Quando i dati inviati in input non vengono opportunamente filtrati, l'interrogazione SQL ricevuta in ingresso dalla pagina web, potrebbe essere “agganciata” alla query effettuata a livello server dall'applicazione web. I risultati possono essere drammatici: l'aggressore, nel caso in cui l'attacco dovesse andare a buon fine, può essere in grado di alterare dati memorizzati nel database, aggiungere informazioni maligne nelle pagine web dinamiche generate a partire dal contenuto della base di dati, modificare username e password.",
+   "pages": {
+    "description": 45,
+    "component_table": 50,
+    "controls": [
+     111
+    ]
+   },
+   "owasp_top10_2013": "A1",
+   "controls": [
+    {
+     "id": "SI-15",
+     "name_in_thesis": "INFORMATION OUTPUT FILTERING",
+     "nist_title_official": "Information Output Filtering"
+    },
+    {
+     "id": "SI-10",
+     "name_in_thesis": "INFORMATION INPUT VALIDATION",
+     "nist_title_official": "Information Input Validation"
+    },
+    {
+     "id": "SI-10(1)",
+     "name_in_thesis": "INFORMATION INPUT VALIDATION | MANUAL OVERRIDE CAPABILITY",
+     "nist_title_official": "Manual Override Capability"
+    },
+    {
+     "id": "SI-10(2)",
+     "name_in_thesis": "INFORMATION INPUT VALIDATION | REVIEW / RESOLUTION OF ERRORS",
+     "nist_title_official": "Review / Resolution of Errors"
+    },
+    {
+     "id": "SI-10(3)",
+     "name_in_thesis": "INFORMATION INPUT VALIDATION | PREDICTABLE BEHAVIOR",
+     "nist_title_official": "Predictable Behavior"
+    },
+    {
+     "id": "SI-10(4)",
+     "name_in_thesis": "INFORMATION INPUT VALIDATION | REVIEW / TIMING INTERACTIONS",
+     "nist_title_official": "Review / Timing Interactions"
+    },
+    {
+     "id": "SI-10(5)",
+     "name_in_thesis": "INFORMATION INPUT VALIDATION | RESTRICT INPUTS TO TRUSTED SOURCES AND APPROVED FORMATS",
+     "nist_title_official": "Restrict Inputs to Trusted Sources and Approved Formats"
+    },
+    {
+     "id": "CA-8",
+     "name_in_thesis": "PENETRATION TESTING",
+     "nist_title_official": "Penetration Testing"
+    },
+    {
+     "id": "RA-5",
+     "name_in_thesis": "VULNERABILITY SCANNING",
+     "nist_title_official": "Vulnerability Scanning"
+    },
+    {
+     "id": "RA-5(1)",
+     "name_in_thesis": "VULNERABILITY SCANNING | UPDATE TOOL CAPABILITY",
+     "nist_title_official": "Update Tool Capability"
+    }
+   ]
+  },
+  {
+   "seq": 9,
+   "name": "Insecure Direct Object References",
+   "stride": "INFORMATION DISCLOSURE",
+   "component_types": [
+    "custom web app"
+   ],
+   "condition_it": "Se il componente espone un riferimento ad un oggetto di implementazione interna, ad esempio un file, una directory o una chiave in un database",
+   "description_it": "Il problema di sicurezza si verifica nel momento in cui lo sviluppatore espone in chiaro dei riferimenti ad oggetti-chiave come file, directory, database, chiavi. L’aggressore potrebbe manipolare questi riferimenti per accedere ad altri oggetti senza alcuna autorizzazione.",
+   "pages": {
+    "description": 45,
+    "component_table": 51,
+    "controls": [
+     112
+    ]
+   },
+   "owasp_top10_2013": "A4",
+   "controls": [
+    {
+     "id": "SC-8",
+     "name_in_thesis": "TRANSMISSION CONFIDENTIALITY AND INTEGRITY",
+     "nist_title_official": "Transmission Confidentiality and Integrity"
+    },
+    {
+     "id": "SC-8(2)",
+     "name_in_thesis": "TRANSMISSION CONFIDENTIALITY AND INTEGRITY | PRE / POST TRANSMISSION HANDLING",
+     "nist_title_official": "Pre / Post Transmission Handling"
+    },
+    {
+     "id": "SC-8(4)",
+     "name_in_thesis": "TRANSMISSION CONFIDENTIALITY AND INTEGRITY | CONCEAL / RANDOMIZE COMMUNICATIONS",
+     "nist_title_official": "Conceal / Randomize Communications"
+    },
+    {
+     "id": "CA-8",
+     "name_in_thesis": "PENETRATION TESTING",
+     "nist_title_official": "Penetration Testing"
+    },
+    {
+     "id": "RA-5",
+     "name_in_thesis": "VULNERABILITY SCANNING",
+     "nist_title_official": "Vulnerability Scanning"
+    },
+    {
+     "id": "RA-5(1)",
+     "name_in_thesis": "VULNERABILITY SCANNING | UPDATE TOOL CAPABILITY",
+     "nist_title_official": "Update Tool Capability"
+    }
+   ]
+  },
+  {
+   "seq": 10,
+   "name": "Man in the Middle attack",
+   "stride": "SPOOFING",
+   "component_types": [
+    "custom web app",
+    "external software as service",
+    "storage as service"
+   ],
+   "condition_it": "Se il componente utilizza richieste autenticate",
+   "description_it": "Il MITM è un attacco con cui un aggressore trasmette segretamente ed altera la comunicazione tra due parti che credono di comunicare direttamente tra loro.",
+   "pages": {
+    "description": 45,
+    "component_table": 51,
+    "controls": [
+     112
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "SC-23",
+     "name_in_thesis": "SESSION AUTHENTICITY",
+     "nist_title_official": "Session Authenticity"
+    },
+    {
+     "id": "IA-2(13)",
+     "name_in_thesis": "IDENTIFICATION AND AUTHENTICATION | OUT-OF-BAND AUTHENTICATION",
+     "nist_title_official": "Out-of-band Authentication"
+    }
+   ]
+  },
+  {
+   "seq": 11,
+   "name": "Missing Function Level Access Control",
+   "stride": "ELEVATION OF PRIVILEGES",
+   "component_types": [
+    "custom web app",
+    "external software as service",
+    "storage as service"
+   ],
+   "condition_it": "Se ci sono più funzionalità e un server di autenticazione separato (single sign on). Se ci sono security token.",
+   "description_it": "Un'applicazione web generalmente effettua il controllo delle credenziali d'accesso di un utente e visualizza, di conseguenza, gli strumenti che possono essere utilizzati con quello specifico account. La disponibilità dei permessi per l'utilizzo di ogni specifica funzione dev'essere controllata anche nel momento in cui l'utente richiede l'accesso alla funzione stessa.",
+   "pages": {
+    "description": 46,
+    "component_table": 51,
+    "controls": [
+     112
+    ]
+   },
+   "owasp_top10_2013": "A7",
+   "controls": [
+    {
+     "id": "AC-6(1)",
+     "name_in_thesis": "LEAST PRIVILEGE | AUTHORIZE ACCESS TO SECURITY FUNCTIONS",
+     "nist_title_official": "Authorize Access to Security Functions"
+    },
+    {
+     "id": "CA-8",
+     "name_in_thesis": "PENETRATION TESTING",
+     "nist_title_official": "Penetration Testing"
+    }
+   ]
+  },
+  {
+   "seq": 12,
+   "name": "Over-privileged application and accounts",
+   "stride": "ELEVATION OF PRIVILEGES",
+   "component_types": [
+    "custom web app",
+    "storage as service"
+   ],
+   "condition_it": "NON TROVATO",
+   "description_it": "È una minaccia che sfrutta direttamente gli account degli utenti o l’esecuzione di programmi privilegiati per ottenere l'accesso alle risorse per le quali non si hanno le dovute autorizzazioni, con lo scopo di compromettere il sistema.",
+   "pages": {
+    "description": 46,
+    "component_table": 51,
+    "controls": [
+     112
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "AC-6",
+     "name_in_thesis": "SEPARATION OF DUTIES",
+     "nist_title_official": "Least Privilege"
+    },
+    {
+     "id": "CA-8",
+     "name_in_thesis": "PENETRATION TESTING",
+     "nist_title_official": "Penetration Testing"
+    },
+    {
+     "id": "RA-5",
+     "name_in_thesis": "VULNERABILITY SCANNING",
+     "nist_title_official": "Vulnerability Scanning"
+    },
+    {
+     "id": "RA-5(1)",
+     "name_in_thesis": "VULNERABILITY SCANNING | UPDATE TOOL CAPABILITY",
+     "nist_title_official": "Update Tool Capability"
+    }
+   ]
+  },
+  {
+   "seq": 13,
+   "name": "Sensitive Data Exposure",
+   "stride": "SPOOFING",
+   "component_types": [
+    "custom web app",
+    "external software as service",
+    "storage as service"
+   ],
+   "condition_it": "Se il componente ospita dati sensibili",
+   "description_it": "I tecnici di OWASP fanno riferimento alla scarsa protezione dei dati sensibili che viene offerta da molte applicazioni web. Il rischio che si corre, in questo caso, è che un aggressore si impadronisca di informazioni sulle carte di credito e sulle credenziali di autenticazione appartenenti ad altri utenti.",
+   "pages": {
+    "description": 46,
+    "component_table": 51,
+    "controls": [
+     112,
+     113
+    ]
+   },
+   "owasp_top10_2013": "A6",
+   "controls": [
+    {
+     "id": "SC-23",
+     "name_in_thesis": "SESSION AUTHENTICITY",
+     "nist_title_official": "Session Authenticity"
+    },
+    {
+     "id": "SC-23(1)",
+     "name_in_thesis": "SESSION AUTHENTICITY | INVALIDATE SESSION IDENTIFIERS AT LOGOUT",
+     "nist_title_official": "Invalidate Session Identifiers at Logout"
+    },
+    {
+     "id": "SC-23(3)",
+     "name_in_thesis": "SESSION AUTHENTICITY | UNIQUE SESSION IDENTIFIERS WITH RANDOMIZATION",
+     "nist_title_official": "Unique Session Identifiers with Randomization"
+    },
+    {
+     "id": "SC-23(5)",
+     "name_in_thesis": "SESSION AUTHENTICITY | ALLOWED CERTIFICATE AUTHORITIES",
+     "nist_title_official": "Allowed Certificate Authorities"
+    }
+   ]
+  },
+  {
+   "seq": 14,
+   "name": "Unauthorized access to admin interface",
+   "stride": "ELEVATION OF PRIVILEGES",
+   "component_types": [
+    "custom web app",
+    "external software as service",
+    "storage as service"
+   ],
+   "condition_it": "Solo se il componente è dotato di un'interfaccia di amministrazione o gestisce diversi ruoli",
+   "description_it": "Questo Threat si differenzia dal precedente perché mira ad ottenere direttamente l'accesso privilegiato all’interfaccia amministratore per poter effettuare qualsivoglia operazione sul sistema.",
+   "pages": {
+    "description": 46,
+    "component_table": 51,
+    "controls": [
+     113
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "AC-6",
+     "name_in_thesis": "SEPARATION OF DUTIES",
+     "nist_title_official": "Least Privilege"
+    },
+    {
+     "id": "AC-6(1)",
+     "name_in_thesis": "LEAST PRIVILEGE | AUTHORIZE ACCESS TO SECURITY FUNCTIONS",
+     "nist_title_official": "Authorize Access to Security Functions"
+    },
+    {
+     "id": "AC-6(3)",
+     "name_in_thesis": "LEAST PRIVILEGE | NETWORK ACCESS TO PRIVILEGED COMMANDS",
+     "nist_title_official": "Network Access to Privileged Commands"
+    },
+    {
+     "id": "AC-6(5)",
+     "name_in_thesis": "LEAST PRIVILEGE | PRIVILEGED ACCOUNTS",
+     "nist_title_official": "Privileged Accounts"
+    },
+    {
+     "id": "CA-7",
+     "name_in_thesis": "CONTINUOUS MONITORING",
+     "nist_title_official": "Continuous Monitoring"
+    },
+    {
+     "id": "CA-7(3)",
+     "name_in_thesis": "CONTINUOUS MONITORING | TREND ANALYSES",
+     "nist_title_official": "Trend Analyses"
+    },
+    {
+     "id": "CA-8",
+     "name_in_thesis": "PENETRATION TESTING",
+     "nist_title_official": "Penetration Testing"
+    },
+    {
+     "id": "RA-5",
+     "name_in_thesis": "VULNERABILITY SCANNING",
+     "nist_title_official": "Vulnerability Scanning"
+    },
+    {
+     "id": "RA-5(1)",
+     "name_in_thesis": "VULNERABILITY SCANNING | UPDATE TOOL CAPABILITY",
+     "nist_title_official": "Update Tool Capability"
+    }
+   ]
+  },
+  {
+   "seq": 15,
+   "name": "Unvalidated Redirects and Forwards",
+   "stride": "TAMPERING",
+   "component_types": [
+    "custom web app",
+    "external software as service",
+    "storage as service"
+   ],
+   "condition_it": "Se non vi è alcun meccanismo per la convalida dei links.",
+   "description_it": "Le applicazioni web reindirizzano frequentemente il browser verso altre pagine o altri siti web. Talvolta il dato relativo alla destinazione non viene sottoposto ad un'adeguata attività di validazione. In questo modo, può capitare che gli aggressori siano in grado di reindirizzare le vittime verso siti contenenti malware o pagine utilizzate per attacchi phishing.",
+   "pages": {
+    "description": 46,
+    "component_table": 52,
+    "controls": [
+     113
+    ]
+   },
+   "owasp_top10_2013": "A10",
+   "controls": [
+    {
+     "id": "SC-7",
+     "name_in_thesis": "BOUNDARY PROTECTION",
+     "nist_title_official": "Boundary Protection"
+    },
+    {
+     "id": "SC-7(8)",
+     "name_in_thesis": "BOUNDARY PROTECTION | ROUTE TRAFFIC TO AUTHENTICATED PROXY SERVERS",
+     "nist_title_official": "Route Traffic to Authenticated Proxy Servers"
+    },
+    {
+     "id": "SC-7(10)",
+     "name_in_thesis": "BOUNDARY PROTECTION | PREVENT UNAUTHORIZED EXFILTRATION",
+     "nist_title_official": "Prevent Unauthorized Exfiltration"
+    }
+   ]
+  },
+  {
+   "seq": 16,
+   "name": "Weak Identity, Credential & Access Management",
+   "stride": "INFORMATION DISCLOSURE",
+   "component_types": [
+    "custom web app",
+    "external software as service",
+    "storage as service"
+   ],
+   "condition_it": "Se il componente offre funzionalità AAA.",
+   "description_it": "La mancanza di sistemi scalabili per la gestione dell’identità di accesso, di sistemi di autenticazione a più fattori, l'utilizzo di password deboli, e la scarsa rotazione automatica delle chiavi crittografiche, sono tutti fattori ad alto rischio e che devono essere necessariamente tenuti in considerazione.",
+   "pages": {
+    "description": 46,
+    "component_table": 52,
+    "controls": [
+     113,
+     114
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "SC-12",
+     "name_in_thesis": "CRYPTOGRAPHIC KEY ESTABLISHMENT AND MANAGEMENT",
+     "nist_title_official": "Cryptographic Key Establishment and Management"
+    },
+    {
+     "id": "SC-12(1)",
+     "name_in_thesis": "CRYPTOGRAPHIC KEY ESTABLISHMENT AND MANAGEMENT | AVAILABILITY",
+     "nist_title_official": "Availability"
+    },
+    {
+     "id": "SC-12(2)",
+     "name_in_thesis": "CRYPTOGRAPHIC KEY ESTABLISHMENT AND MANAGEMENT | SYMMETRIC KEYS",
+     "nist_title_official": "Symmetric Keys"
+    },
+    {
+     "id": "SC-12(3)",
+     "name_in_thesis": "CRYPTOGRAPHIC KEY ESTABLISHMENT AND MANAGEMENT | ASYMMETRIC KEYS",
+     "nist_title_official": "Asymmetric Keys"
+    },
+    {
+     "id": "SC-13",
+     "name_in_thesis": "CRYPTOGRAPHIC PROTECTION",
+     "nist_title_official": "Cryptographic Protection"
+    },
+    {
+     "id": "SC-17",
+     "name_in_thesis": "PUBLIC KEY INFRASTRUCTURE CERTIFICATES",
+     "nist_title_official": "Public Key Infrastructure Certificates"
+    },
+    {
+     "id": "CA-7",
+     "name_in_thesis": "CONTINUOUS MONITORING",
+     "nist_title_official": "Continuous Monitoring"
+    },
+    {
+     "id": "CA-7(3)",
+     "name_in_thesis": "CONTINUOUS MONITORING | TREND ANALYSES",
+     "nist_title_official": "Trend Analyses"
+    },
+    {
+     "id": "CA-8",
+     "name_in_thesis": "PENETRATION TESTING",
+     "nist_title_official": "Penetration Testing"
+    },
+    {
+     "id": "RA-5",
+     "name_in_thesis": "VULNERABILITY SCANNING",
+     "nist_title_official": "Vulnerability Scanning"
+    },
+    {
+     "id": "RA-5(1)",
+     "name_in_thesis": "VULNERABILITY SCANNING | UPDATE TOOL CAPABILITY",
+     "nist_title_official": "Update Tool Capability"
+    }
+   ]
+  },
+  {
+   "seq": 17,
+   "name": "Sniffing Storage Traffic",
+   "stride": "TAMPERING",
+   "component_types": [
+    "storage as service"
+   ],
+   "condition_it": "NON TROVATO",
+   "description_it": "Il traffico generato dallo storage su reti dedicate o reti condivise può essere osservato rivelando dati, metadati e informazioni sui protocolli adottati.",
+   "pages": {
+    "description": 47,
+    "component_table": 52,
+    "controls": [
+     114
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "SC-8",
+     "name_in_thesis": "TRANSMISSION CONFIDENTIALITY AND INTEGRITY",
+     "nist_title_official": "Transmission Confidentiality and Integrity"
+    },
+    {
+     "id": "SC-7",
+     "name_in_thesis": "BOUNDARY PROTECTION",
+     "nist_title_official": "Boundary Protection"
+    },
+    {
+     "id": "SC-10",
+     "name_in_thesis": "NETWORK DISCONNECT",
+     "nist_title_official": "Network Disconnect"
+    },
+    {
+     "id": "SC-28",
+     "name_in_thesis": "PROTECTION OF INFORMATION AT REST",
+     "nist_title_official": "Protection of Information at Rest"
+    }
+   ]
+  },
+  {
+   "seq": 18,
+   "name": "Snooping on Buffer Cache",
+   "stride": "TAMPERING",
+   "component_types": [
+    "storage as service"
+   ],
+   "condition_it": "Se lo storage ha un sistema di caching.",
+   "description_it": "La maggior parte dei file system utilizza le cache del buffer per leggere e scrivere i blocchi di archiviazione da e verso il supporto di memorizzazione. Questa pratica è indipendente dalla tecnologia file system utilizzato. Le cache del buffer sono assegnate su richiesta. Se un utente malintenzionato può curiosare nelle cache può accedere ai blocchi di storage e quindi accedere alle informazioni per le quali non è autorizzato.",
+   "pages": {
+    "description": 47,
+    "component_table": 52,
+    "controls": [
+     114
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "SC-4",
+     "name_in_thesis": "INFORMATION IN SHARED RESOURCES",
+     "nist_title_official": "Information in Shared Resources"
+    }
+   ]
+  },
+  {
+   "seq": 19,
+   "name": "Snooping on Deleted Storage Blocks",
+   "stride": "TAMPERING",
+   "component_types": [
+    "storage as service"
+   ],
+   "condition_it": "NON TROVATO",
+   "description_it": "Nella maggior parte dei file system, i blocchi di dati sono allocati ai file su richiesta. Quando un file viene cancellato, il contenuto del blocco di archiviazione non è necessariamente cancellato. Piuttosto, la maggior parte dei sistemi di storage avviano l'eliminazione dei file cancellando il nome e i collegamenti dai metadati e l'eliminazione del file i-node. Così, i dati possono essere lasciati non cancellati in blocchi particolari. Accedendo a questi blocchi di storage, è possibile ottenere l'accesso ai dati sensibili.",
+   "pages": {
+    "description": 47,
+    "component_table": 52,
+    "controls": [
+     114
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "MP-6",
+     "name_in_thesis": "MEDIA SANITIZATION",
+     "nist_title_official": "Media Sanitization"
+    }
+   ]
+  },
+  {
+   "seq": 20,
+   "name": "Snooping on Deallocated Memory",
+   "stride": "TAMPERING",
+   "component_types": [
+    "custom web app",
+    "external software as service",
+    "storage as service"
+   ],
+   "condition_it": "NON TROVATO",
+   "description_it": "Sebbene la maggior parte dei moderni software deallocano i dati nella memoria dopo l’ultimo utilizzo, è possibile osservare la memoria deallocata perché il suo contenuto rimane intatto fino a quando non viene sovrascritto. Dopo la deallocazione, dati sensibili come password, numeri di previdenza sociale, e numeri di carta di credito, spesso rimangono in memoria a tempo indeterminato, forse per giorni. Questo rischio aumenta quando un sistema è compromesso, o di dati che vengono accidentalmente mostrati grazie alle funzioni di interazione impreviste. Una soluzione a questo problema è ridurre il ciclo di vita dei dati azzerandoli al momento della deallocazione.",
+   "pages": {
+    "description": 47,
+    "component_table": 52,
+    "controls": [
+     114
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "SC-4",
+     "name_in_thesis": "INFORMATION IN SHARED RESOURCES",
+     "nist_title_official": "Information in Shared Resources"
+    },
+    {
+     "id": "SI-16",
+     "name_in_thesis": "MEMORY PROTECTION",
+     "nist_title_official": "Memory Protection"
+    }
+   ]
+  },
+  {
+   "seq": 21,
+   "name": "File System Profiling",
+   "stride": "TAMPERING",
+   "component_types": [
+    "custom web app",
+    "storage as service"
+   ],
+   "condition_it": "NON TROVATO",
+   "description_it": "Gli attacchi di profilazione ai file system tentano di utilizzare il tipo di accesso, i timestamp dell'ultima modifica, i nomi dei file, ed altri metadati al fine di conoscere il funzionamento del sistema di storage. Ad esempio, se un insieme di file sono accessibili a schemi regolari, l'attaccante può dedurre l'importanza, la funzione, e forse anche il contenuto di questi file.",
+   "pages": {
+    "description": 47,
+    "component_table": 52,
+    "controls": [
+     115
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "SC-3",
+     "name_in_thesis": "SECURITY FUNCTION ISOLATION",
+     "nist_title_official": "Security Function Isolation"
+    },
+    {
+     "id": "AC-4(6)",
+     "name_in_thesis": "INFORMATION FLOW ENFORCEMENT | METADATA",
+     "nist_title_official": "Metadata"
+    }
+   ]
+  },
+  {
+   "seq": 22,
+   "name": "Modifying Metadata",
+   "stride": "TAMPERING",
+   "component_types": [
+    "storage as service"
+   ],
+   "condition_it": "NON TROVATO",
+   "description_it": "Modificando i metadati è possibile distruggere un sistema di storage. Se un qualsiasi file system, i-node o Tabella file è danneggiato, l'archivio legato ai metadati non è più accessibile.",
+   "pages": {
+    "description": 48,
+    "component_table": 52,
+    "controls": [
+     115
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "AC-4(6)",
+     "name_in_thesis": "INFORMATION FLOW ENFORCEMENT | METADATA",
+     "nist_title_official": "Metadata"
+    }
+   ]
+  },
+  {
+   "seq": 23,
+   "name": "Subversion Attacks",
+   "stride": "TAMPERING",
+   "component_types": [
+    "custom web app",
+    "storage as service"
+   ],
+   "condition_it": "NON TROVATO",
+   "description_it": "Attacchi che modificano i comandi del sistema operativo (OS), le chiamate di sistema del kernel, e / o i driver del sistema di storage per restituire il file sbagliato, per cancellare o modificare metadati o blocchi.",
+   "pages": {
+    "description": 48,
+    "component_table": 52,
+    "controls": [
+     115
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "SC-3",
+     "name_in_thesis": "SECURITY FUNCTION ISOLATION",
+     "nist_title_official": "Security Function Isolation"
+    },
+    {
+     "id": "SC-29(1)",
+     "name_in_thesis": "HETEROGENEITY | VIRTUALIZATION TECHNIQUES",
+     "nist_title_official": "Virtualization Techniques"
+    },
+    {
+     "id": "SC-39",
+     "name_in_thesis": "PROCESS ISOLATION",
+     "nist_title_official": "Process Isolation"
+    }
+   ]
+  },
+  {
+   "seq": 24,
+   "name": "Exhausting Log, Data and Metadata Space",
+   "stride": "DENIAL OF SERVICE",
+   "component_types": [
+    "storage as service"
+   ],
+   "condition_it": "Se il servizio di archiviazione offre un servizio di logging.",
+   "description_it": "Un utente malintenzionato può creare un gran numero di piccole modifiche per riempire lo spazio di log e bloccare il sistema. Inoltre, egli può creare un gran numero di file di dati con contenuto casuale in modo da riempire lo spazio disponibile sul disco. Si possono creare anche molti file vuoti/piccoli/nascosti. Mentre ogni file utilizza solo una piccola quantità di spazio metadati, un gran numero di voci di metadati può degradare le prestazioni del sistema.",
+   "pages": {
+    "description": 48,
+    "component_table": 52,
+    "controls": [
+     115
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "MP-8",
+     "name_in_thesis": "MEDIA DOWNGRADING",
+     "nist_title_official": "Media Downgrading"
+    }
+   ]
+  },
+  {
+   "seq": 25,
+   "name": "Creating Redundant Versions",
+   "stride": "DENIAL OF SERVICE",
+   "component_types": [
+    "storage as service"
+   ],
+   "condition_it": "Se il servizio di archiviazione fa un numero variabile di copie ridondanti",
+   "description_it": "Alcune versioni dei file system, come S4 e Elephant creano più versioni di oggetti. Approfittando di questo, un utente malintenzionato potrebbe lanciare un attacco DoS con la creazione di più versioni di oggetti con modifiche minime che riempirà lo spazio di archiviazione rimasto.",
+   "pages": {
+    "description": 48,
+    "component_table": 53,
+    "controls": [
+     115
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "CP-9",
+     "name_in_thesis": "INFORMATION SYSTEM BACKUP",
+     "nist_title_official": "Information System Backup"
+    },
+    {
+     "id": "CP-9(3)",
+     "name_in_thesis": "INFORMATION SYSTEM BACKUP | SEPARATE STORAGE FOR CRITICAL INFORMATION",
+     "nist_title_official": "Separate Storage for Critical Information"
+    },
+    {
+     "id": "CP-9(5)",
+     "name_in_thesis": "INFORMATION SYSTEM BACKUP | TRANSFER TO ALTERNATE STORAGE SITE",
+     "nist_title_official": "Transfer to Alternate Storage Site"
+    }
+   ]
+  },
+  {
+   "seq": 26,
+   "name": "Exhausting File Handles",
+   "stride": "DENIAL OF SERVICE",
+   "component_types": [
+    "storage as service"
+   ],
+   "condition_it": "Se il servizio utilizza un numero limitato di file di gestione.",
+   "description_it": "Nella maggior parte dei sistemi di storage, dei file di gestione sono utilizzati per accedere ai file, e questi sono bloccati fino a quando il file viene chiuso. Inoltre, i file system di solito hanno un numero fisso di file di gestione. Un utente malintenzionato può creare un DoS aprendo più file ma senza chiuderli, ostacolando così la gestione e degradando le prestazioni del sistema di storage.",
+   "pages": {
+    "description": 48,
+    "component_table": 53,
+    "controls": [
+     115
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "SC-5(2)",
+     "name_in_thesis": "DENIAL OF SERVICE PROTECTION | EXCESS CAPACITY / BANDWIDTH / REDUNDANCY",
+     "nist_title_official": "Excess Capacity / Bandwidth / Redundancy"
+    }
+   ]
+  },
+  {
+   "seq": 27,
+   "name": "Deletion of Data",
+   "stride": "DENIAL OF SERVICE",
+   "component_types": [
+    "storage as service"
+   ],
+   "condition_it": "NON TROVATO",
+   "description_it": "L’eliminazione di dati o metadati è un attacco DoS estremo, ma è anche facilmente individuabile e forse recuperabile dato che periodicamente vengono create delle copie di backup dei dati. Se i dati cancellati sono irrecuperabili, il costo può variare da insignificante ad incalcolabile. L’eliminazione dei log di sistema e di rete viene comunemente realizzata dagli hacker per coprire le loro tracce.",
+   "pages": {
+    "description": 49,
+    "component_table": 53,
+    "controls": [
+     115
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "AU-9",
+     "name_in_thesis": "PROTECTION OF AUDIT INFORMATION",
+     "nist_title_official": "Protection of Audit Information"
+    },
+    {
+     "id": "AU-9(5)",
+     "name_in_thesis": "PROTECTION OF AUDIT INFORMATION | DUAL AUTHORIZATION",
+     "nist_title_official": "Dual Authorization"
+    }
+   ]
+  },
+  {
+   "seq": 28,
+   "name": "Storage Device Masquerading",
+   "stride": "SPOOFING",
+   "component_types": [
+    "storage as service"
+   ],
+   "condition_it": "Se è possibile estendere la memorizzazione con dispositivi supplementari",
+   "description_it": "Questo attacco permette di spacciarsi come dispositivo di memorizzazione legittimo al sistema operativo, al fine di accedere / modificare / negare dati o metadati.",
+   "pages": {
+    "description": 49,
+    "component_table": 53,
+    "controls": [
+     115
+    ]
+   },
+   "owasp_top10_2013": null,
+   "controls": [
+    {
+     "id": "CA-9",
+     "name_in_thesis": "INTERNAL SYSTEM CONNECTIONS",
+     "nist_title_official": "Internal System Connections"
+    },
+    {
+     "id": "MP-5",
+     "name_in_thesis": "MEDIA TRANSPORT",
+     "nist_title_official": "Media Transport"
+    }
+   ]
+  }
+ ]
+}

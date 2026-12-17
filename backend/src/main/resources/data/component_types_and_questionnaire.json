@@ -1,0 +1,99 @@
+{
+ "_meta": {
+  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; licenza del contenuto: non specificata nella tesi (NON TROVATO) -> uso interno/da verificare",
+  "pages": "41-42 (tipologie), 50-53 (condition), 86 (fig.23 popup, in inglese)",
+  "note": "Le 15 righe del popup (fig.23) sono trascritte verbatim, inclusa la duplicata della prima domanda (righe 1 e 3). La mappatura domanda->threat e DEDOTTA da me confrontando condition IT (p.50-53) con testo EN: non e esplicita in tesi (tranne la regola: risposta NO esclude il threat, p.42)."
+ },
+ "component_types": [
+  {
+   "name": "custom web app",
+   "description_it": "Applicazione accessibile/fruibile via web per mezzo di un network, come ad esempio una Intranet all'interno di un sistema informatico o attraverso la Rete Internet, ovvero in una architettura tipica di tipo client-server, che offre determinati servizi all'utente client. Un generico client accede connettendosi a funzionalita applicative residenti su un application server utilizzando come terminali utente normali web browser appoggiandosi dunque ai consueti protocolli di rete."
+  },
+  {
+   "name": "external software as service",
+   "description_it": "Applicazione web che non e stata sviluppata internamente al sistema ma che viene messa a disposizione per l'utilizzo da terze parti."
+  },
+  {
+   "name": "storage as service",
+   "description_it": "modello architetturale in cui un fornitore affitta agli utenti una porzione dello spazio di memorizzazione della propria infrastruttura."
+  }
+ ],
+ "questionnaire_fig23": [
+  {
+   "row": 1,
+   "text": "Are the inputs from users subject to evaluation?",
+   "inferred_threat": "Cross-Site Scripting (XSS) / Injection"
+  },
+  {
+   "row": 2,
+   "text": "Are the services offered in sessions?",
+   "inferred_threat": "Broken Authentication and Session Management"
+  },
+  {
+   "row": 3,
+   "text": "Are the inputs from users subject to evaluation?",
+   "inferred_threat": "Cross-Site Scripting (XSS) / Injection (duplicata verbatim)"
+  },
+  {
+   "row": 4,
+   "text": "Does the component expose a reference to an internal implementation object, such as a file, directory, or a key in a database?",
+   "inferred_threat": "Insecure Direct Object References"
+  },
+  {
+   "row": 5,
+   "text": "Does the component expose data which can be originated by customer?",
+   "inferred_threat": "Cross-Site Request Forgery (CSRF)"
+  },
+  {
+   "row": 6,
+   "text": "Does the component maintain account information?",
+   "inferred_threat": "Account Hijacking"
+  },
+  {
+   "row": 7,
+   "text": "Has the service a state and computational resources?",
+   "inferred_threat": "Advanced Persistent Threats (APTs)"
+  },
+  {
+   "row": 8,
+   "text": "Does the component host Sensible Data?",
+   "inferred_threat": "Data Breaches / Sensitive Data Exposure"
+  },
+  {
+   "row": 9,
+   "text": "Are there multiple functionalities and a separated authentication server (single sign on solutions)? Are there security tokens?",
+   "inferred_threat": "Missing Function Level Access Control"
+  },
+  {
+   "row": 10,
+   "text": "Are there mechanisms for link validation?",
+   "inferred_threat": "Unvalidated Redirects and Forwards (semantica invertita: condition IT \"Se non vi e alcun meccanismo\")"
+  },
+  {
+   "row": 11,
+   "text": "Does the component expose services?",
+   "inferred_threat": "Denial of Service"
+  },
+  {
+   "row": 12,
+   "text": "Does the component host Sensible Data?",
+   "inferred_threat": "(duplicata verbatim riga 8)"
+  },
+  {
+   "row": 13,
+   "text": "Does the component offer AAA functionalities?",
+   "inferred_threat": "Weak Identity, Credential & Access Management"
+  },
+  {
+   "row": 14,
+   "text": "Has the component an admin interface or does it manage different roles?",
+   "inferred_threat": "Unauthorized access to admin interface"
+  },
+  {
+   "row": 15,
+   "text": "Does the component use authenticated requests?",
+   "inferred_threat": "Man in the Middle attack"
+  }
+ ],
+ "questionnaire_note": "Le righe contate sono 15 (non 14). Le domande per i threat storage-specific (cache, logging, copie ridondanti, file handles, dispositivi supplementari; p.52-53) NON compaiono nel popup mostrato (che e per un componente custom web app): testo EN NON TROVATO."
+}

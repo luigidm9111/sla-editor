@@ -1,0 +1,439 @@
+{
+ "_meta": {
+  "source": "Tesi magistrale.pdf (Modellazione di Threats e Analisi del rischio in Applicazioni Cloud, SUN 2014/2015) - dato estratto dalla tesi; la tesi cita le fonti originali; licenza del contenuto: non specificata nella tesi (NON TROVATO) -> uso interno/da verificare",
+  "pages": "34-35 (testo+fig.9), 57-58, 116-139 (ID CCM citati nelle metriche)",
+  "license_note": "CSA CCM v3.0.1 / CAIQ: (c) Cloud Security Alliance, licenza propria; qui solo nomi domini e ID citati in tesi",
+  "caiq": "NON TROVATO: la tesi non riporta domande CAIQ ne mappature CCM->NIST (solo descrizione p.35)",
+  "ccm_controls_total_in_thesis": 133
+ },
+ "ccm_v301_domains": [
+  [
+   "AIS",
+   "Application & Interface Security"
+  ],
+  [
+   "AAC",
+   "Audit Assurance & Compliance"
+  ],
+  [
+   "BCR",
+   "Business Continuity Mgmt & Op Resilience"
+  ],
+  [
+   "CCC",
+   "Change Control & Configuration Management"
+  ],
+  [
+   "DSI",
+   "Data Security & Information Lifecycle Mgmt"
+  ],
+  [
+   "DSC",
+   "Datacenter Security"
+  ],
+  [
+   "EKM",
+   "Encryption & Key Management"
+  ],
+  [
+   "GRM",
+   "Governance & Risk Management"
+  ],
+  [
+   "HRS",
+   "Human Resources Security"
+  ],
+  [
+   "IAM",
+   "Identity & Access Management"
+  ],
+  [
+   "IVS",
+   "Infrastructure & Virtualization"
+  ],
+  [
+   "IPY",
+   "Interoperability & Portability"
+  ],
+  [
+   "MOS",
+   "Mobile Security"
+  ],
+  [
+   "SEF",
+   "Sec. Incident Mgmt, E-Disc & Cloud Forensics"
+  ],
+  [
+   "STA",
+   "Supply Chain Mgmt, Transparency & Accountability"
+  ],
+  [
+   "TVM",
+   "Threat & Vulnerability Management"
+  ]
+ ],
+ "ccm_ids_cited_with_nist_via_metrics": [
+  {
+   "metric": "Vulnerability Measure",
+   "ccm": [
+    "TVM-02"
+   ],
+   "nist": [
+    "RA-5"
+   ],
+   "page": 116
+  },
+  {
+   "metric": "Remote Access Control Measure",
+   "ccm": [
+    "IAM-02"
+   ],
+   "nist": [
+    "AC-17"
+   ],
+   "page": 116
+  },
+  {
+   "metric": "User Accounts Measure",
+   "ccm": [
+    "IAM-12"
+   ],
+   "nist": [
+    "AC-2",
+    "AC-3",
+    "IA-2"
+   ],
+   "page": 117
+  },
+  {
+   "metric": "Risk Assessment Vulnerability Measure",
+   "ccm": [
+    "GRM-10"
+   ],
+   "nist": [
+    "RA-5",
+    "CA-5"
+   ],
+   "page": 119
+  },
+  {
+   "metric": "Authorized collection of PII",
+   "ccm": [
+    "AIS-02",
+    "DSI-06/07"
+   ],
+   "nist": [
+    "AP-1",
+    "IP-1"
+   ],
+   "page": 120
+  },
+  {
+   "metric": "Data classification",
+   "ccm": [
+    "DSI-01"
+   ],
+   "nist": [
+    "SE-1"
+   ],
+   "page": 121
+  },
+  {
+   "metric": "Level of confidentiality",
+   "ccm": [
+    "EKM-01",
+    "EKM-04"
+   ],
+   "nist": [],
+   "page": 121
+  },
+  {
+   "metric": "Key Exposure Level",
+   "ccm": [
+    "EKM-01",
+    "EKM-04"
+   ],
+   "nist": [],
+   "page": 122
+  },
+  {
+   "metric": "Number of Data Subject Access Requests",
+   "ccm": [
+    "IAM-09",
+    "DSI-06"
+   ],
+   "nist": [
+    "IP-2"
+   ],
+   "page": 123
+  },
+  {
+   "metric": "Responded data subject access requests",
+   "ccm": [
+    "IAM-09",
+    "DSI-06"
+   ],
+   "nist": [
+    "IP-2"
+   ],
+   "page": 124
+  },
+  {
+   "metric": "Identity Assurance",
+   "ccm": [
+    "IAM-01",
+    "IAM-02",
+    "IAM-12"
+   ],
+   "nist": [],
+   "page": 124
+  },
+  {
+   "metric": "Number of privacy incidents",
+   "ccm": [
+    "SEF-04",
+    "STA-05"
+   ],
+   "nist": [],
+   "page": 125
+  },
+  {
+   "metric": "Type of incident notification",
+   "ccm": [
+    "SEF-04",
+    "STA-05"
+   ],
+   "nist": [],
+   "page": 126
+  },
+  {
+   "metric": "M1-Level of Redundancy",
+   "ccm": [
+    "BCR-01"
+   ],
+   "nist": [
+    "CP-6",
+    "CP-7",
+    "CP-9",
+    "CP-10",
+    "SC-5",
+    "SC-22",
+    "SC-36",
+    "SA-2",
+    "SI-13"
+   ],
+   "page": 126
+  },
+  {
+   "metric": "M2-Level of Diversity",
+   "ccm": [
+    "BCR-01"
+   ],
+   "nist": [
+    "SC-23"
+   ],
+   "page": 127
+  },
+  {
+   "metric": "M3-TLS Cryptographic Strength",
+   "ccm": [
+    "EKM-01"
+   ],
+   "nist": [
+    "SC-13"
+   ],
+   "page": 128
+  },
+  {
+   "metric": "M4-Forward Secrecy",
+   "ccm": [
+    "EKM-03"
+   ],
+   "nist": [
+    "SC-12"
+   ],
+   "page": 128
+  },
+  {
+   "metric": "M6-HTTP to HTTPS Redirects",
+   "ccm": [
+    "EKM-03"
+   ],
+   "nist": [
+    "SC-8"
+   ],
+   "page": 129
+  },
+  {
+   "metric": "M7-Secure Cookies Forced",
+   "ccm": [
+    "EKM-03"
+   ],
+   "nist": [
+    "SC-29"
+   ],
+   "page": 130
+  },
+  {
+   "metric": "M10-Certificate Pinning",
+   "ccm": [
+    "IAM-09"
+   ],
+   "nist": [
+    "SC-17"
+   ],
+   "page": 130
+  },
+  {
+   "metric": "M13-Scanning Frequency - Basic Scan",
+   "ccm": [
+    "TVM-02"
+   ],
+   "nist": [
+    "CA-7",
+    "RA-5"
+   ],
+   "page": 131
+  },
+  {
+   "metric": "M14-List Update Frequency",
+   "ccm": [
+    "TVM-02"
+   ],
+   "nist": [
+    "CA-7(3)",
+    "RA-5(1)"
+   ],
+   "page": 131
+  },
+  {
+   "metric": "M17-Write-Serializability",
+   "ccm": [
+    "IVS-02",
+    "BCR-01",
+    "BCR-11"
+   ],
+   "nist": [
+    "CP-2(4)",
+    "CP-2(6)",
+    "CP-6(1)",
+    "CP-9",
+    "CP-9(6)",
+    "CP-10",
+    "SI-7",
+    "SI-7(1)",
+    "SI-7(2)",
+    "SI-7(5)"
+   ],
+   "page": 132
+  },
+  {
+   "metric": "M18-Read-Freshness",
+   "ccm": [
+    "AIS-03",
+    "BCR-01",
+    "BCR-11"
+   ],
+   "nist": [
+    "CP-2(4)",
+    "CP-2(6)",
+    "CP-6(1)",
+    "CP-9",
+    "CP-9(6)",
+    "CP-10",
+    "SI-7",
+    "SI-7(1)",
+    "SI-7(2)",
+    "SI-7(5)"
+   ],
+   "page": 133
+  },
+  {
+   "metric": "M19-Client-side Encryption Certification",
+   "ccm": [
+    "EKM-01",
+    "EKM-03"
+   ],
+   "nist": [
+    "SC-12",
+    "SC-13"
+   ],
+   "page": 133
+  },
+  {
+   "metric": "M22-Scanning Frequency - Extended Scan",
+   "ccm": [
+    "TVM-02"
+   ],
+   "nist": [
+    "CA-7",
+    "RA-5"
+   ],
+   "page": 134
+  },
+  {
+   "metric": "M23-Up Report Frequency",
+   "ccm": [
+    "TVM-02"
+   ],
+   "nist": [
+    "CA-7",
+    "RA-5"
+   ],
+   "page": 134
+  },
+  {
+   "metric": "M24-Penetration Testing Activated",
+   "ccm": [
+    "TVM-02"
+   ],
+   "nist": [
+    "CA-8"
+   ],
+   "page": 135
+  },
+  {
+   "metric": "Resiliance to attacks",
+   "ccm": [
+    "IVS-13"
+   ],
+   "nist": [
+    "AT-2",
+    "AT-3",
+    "CA-8",
+    "IR-4",
+    "RA-5",
+    "SA-8",
+    "SA-14",
+    "SA-13",
+    "SC-5"
+   ],
+   "page": 137
+  },
+  {
+   "metric": "Data encryption",
+   "ccm": [
+    "MOS-11",
+    "EKM-03",
+    "EKM-04"
+   ],
+   "nist": [
+    "SC-8",
+    "SC-28"
+   ],
+   "page": 137
+  },
+  {
+   "metric": "Vulnerability and malware",
+   "ccm": [
+    "MOS-01",
+    "TVM-01"
+   ],
+   "nist": [
+    "RA-5",
+    "RA-5(6)"
+   ],
+   "page": 138
+  }
+ ]
+}
