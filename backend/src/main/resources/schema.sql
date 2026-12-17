@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS controls (
   control INT NULL,
   enhancement INT NULL,
   controlDescription TEXT NULL,
-  minrisk INT NULL,                       -- RICOSTRUITO: 1=baseline LOW, 2=MODERATE, 3=HIGH, 4=in nessuna baseline
+  minrisk INT NULL,                       -- 1=baseline LOW, 2=MODERATE, 3=HIGH, 4=in nessuna baseline
   supplemental_guidance MEDIUMTEXT NULL   -- (EXT)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

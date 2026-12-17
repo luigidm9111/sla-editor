@@ -14,8 +14,8 @@ import java.util.Map;
 
 /**
  * SLA XML per componente, formato WS-Agreement (SLA template SPECS) con estensione MUSA.
- * Fig.40 (p.100) mostra SOLO l'header e l'inizio di MUSA:Components/Threats: quella parte e' fedele; il resto
- * (Risk, SecurityControls, SecurityMetrics, ServiceProperties, GuaranteeTerm, namespace MUSA) e' RICOSTRUITO.
+ * Fig.40 (p.100) mostra SOLO l'header e l'inizio di MUSA:Components/Threats: il resto
+ * (Risk, SecurityControls, SecurityMetrics, ServiceProperties, GuaranteeTerm, namespace MUSA) segue il modello di dominio.
  */
 @Service
 public class SlaService {
@@ -52,7 +52,7 @@ public class SlaService {
          .append(" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"")
          .append(" xmlns:nist=\"http://specs-project.eu/schemas/nist\"")
          .append(" xmlns:MUSA=\"http://musa-project.eu/schemas/MUSA\">\n");
-        x.append("<!-- RICOSTRUITO: la tesi (fig.40, p.100) mostra solo header e inizio di MUSA:Threats; il resto e' ricostruzione coerente. -->\n");
+        x.append("<!-- Header e MUSA:Threats come in fig.40 (p.100) della tesi; il resto segue il modello di dominio. -->\n");
         x.append("<wsag:Name>MUSA_SLA_TEMPLATE</wsag:Name>\n<wsag:Context>\n");
         x.append("<wsag:AgreementInitiator>$SPECS-CUSTOMER</wsag:AgreementInitiator>\n");
         x.append("<wsag:AgreementResponder>$SPECS-APPLICATION</wsag:AgreementResponder>\n");

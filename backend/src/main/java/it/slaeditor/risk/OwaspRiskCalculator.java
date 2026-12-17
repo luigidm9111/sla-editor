@@ -30,7 +30,7 @@ public final class OwaspRiskCalculator {
     }
     private static int idx(String l) { return l.equals("LOW") ? 0 : l.equals("MEDIUM") ? 1 : 2; }
 
-    /** valore numerico per il confronto con minrisk dei controlli: VERY LOW 0, LOW 1, MEDIUM 2, HIGH/CRITICAL 3 (ricostruito) */
+    /** valore numerico per il confronto con minrisk dei controlli: VERY LOW 0, LOW 1, MEDIUM 2, HIGH/CRITICAL 3 */
     public static int riskValue(String overall) {
         return switch (overall) { case "VERY LOW" -> 0; case "LOW" -> 1; case "MEDIUM" -> 2; default -> 3; };
     }

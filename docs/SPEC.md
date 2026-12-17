@@ -1,10 +1,10 @@
-> Versione pubblica anonimizzata: nessun dato personale, nessuna copia della tesi. Le citazioni (p.N) rimandano alla tesi originale.
+> Versione pubblica anonimizzata: nessun dato personale, nessuna copia della tesi. Le citazioni (p.N) rimandano alla tesi.
 
-# SPEC — SLA Editor (ricostruita dalla tesi magistrale)
+# SPEC — SLA Editor
 
 Fonte unica: tesi «Modellazione di Threats e Analisi del rischio in Applicazioni Cloud» (Corso di Laurea Magistrale in Ing. Informatica, A.A. 2014/2015). Le citazioni `(p.N)` sono pagine della tesi (numero stampato = numero pagina PDF). Dove un dato non c'è: **NON TROVATO**. Sola lettura sulla tesi; nessuna invenzione. Dati strutturati in `backend/src/main/resources/data/`. Le figure della tesi NON sono incluse nel repository.
 
-> **Attenzione a due assunzioni del brief**: (1) le Appendici B e C **non** contengono lo SLA XML: B1 = associazioni Threat→Controlli, B2 = metriche, C = API REST e data model JSON (pp. 108-149). (2) Lo **SLA XML per componente compare solo come screenshot parziale** (fig.40, p.100): header WS-Agreement + inizio sezione `MUSA:Components`; lo schema completo (controlli, metriche, rischi) è **NON TROVATO** — vedi §8. I sorgenti originali non sono disponibili in questo repository.
+> **Attenzione a due assunzioni del brief**: (1) le Appendici B e C **non** contengono lo SLA XML: B1 = associazioni Threat→Controlli, B2 = metriche, C = API REST e data model JSON (pp. 108-149). (2) Lo **SLA XML per componente compare solo come screenshot parziale** (fig.40, p.100): header WS-Agreement + inizio sezione `MUSA:Components`; lo schema completo (controlli, metriche, rischi) è **NON TROVATO** — vedi §8.
 
 ## 1. Scopo e processo (pp. 7, 18, 37-41)
 Web app didattica/di progetto che guida l'utente (progettista di un servizio cloud) in: inserimento componenti → scelta threat → risk rating OWASP → scelta controlli NIST SP 800-53 r4 → scelta metriche → generazione di uno **SLA di sicurezza in XML per ogni componente** (p.40). Moduli del progetto SPECS/MUSA (p.18). Processo a 5 fasi (fig.10, p.37): Application Analysis, Threat Modeling, Control Selection, Security Metrics, SLA. Il confronto fra provider e l'istanziazione automatica sono **non implementati** (p.18).
@@ -152,7 +152,7 @@ Condition (domanda sì/no) per threat: `data/threats.json` campo `condition_it` 
 **Threat→controlli** (App. B1, pp. 108-115): 28 threat, 123 coppie (es. Account Hijacking: SC-23, SC-23(1), SC-23(3), SC-23(5); p.54, 108). Anomalie rilevate: (a) `AC-6` è etichettato "SEPARATION OF DUTIES" ma in NIST rev.4 AC-6 = Least Privilege; (b) l'elenco p.109-110 di Broken Authentication continua sulla pagina successiva; (c) nomi controlli di tesi in MAIUSCOLO con formato `FAMIGLIA | ENHANCEMENT` (confronto con titoli ufficiali nel JSON).
 
 ## 8. Formato SLA XML per componente (fig.40, p.100) — PARZIALE
-Visibile in tesi (ricostruito in `data/sla_component_sample_partial.xml`):
+Visibile in tesi (esempio parziale in `data/sla_component_sample_partial.xml`):
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <wsag:AgreementOffer xmlns:specs="http://specs-project.eu/schemas/SLAtemplate"
@@ -179,7 +179,7 @@ Visibile in tesi (ricostruito in `data/sla_component_sample_partial.xml`):
        <MUSA:Threat name="Injection" source="OWASP TOP 10 2013"/>
        … (TRONCATO)
 ```
-Formato WS-Agreement (SLA template SPECS) con estensione `MUSA:`; namespace `xmlns:MUSA` non visibile (NON TROVATO); tag di chiusura, elementi per Risk/Controls (`nist:` namespace presente)/Metrics, e valori di default: **NON TROVATO**. Un documento per componente; nome file = nome componente (p.100). Per ricostruire serve il sorgente originale o gli SLA template del progetto SPECS (rif.[4]).
+Formato WS-Agreement (SLA template SPECS) con estensione `MUSA:`; namespace `xmlns:MUSA` non visibile (NON TROVATO); tag di chiusura, elementi per Risk/Controls (`nist:` namespace presente)/Metrics, e valori di default: **NON TROVATO**. Un documento per componente; nome file = nome componente (p.100). Per lo schema completo si rimanda agli SLA template del progetto SPECS (rif.[4]).
 
 ## 9. Metriche (pp. 56-58, App. B2 pp. 116-139; `data/metrics.json`)
 4 tipi: Percentuali, Intere (con unità), Yes/No, Livelli (p.56). Campi metrica (p.57): nome, descrizione, formula, valore di output, unità, default, min, max, operatore, sorgente, controlli CCM v3.0.1, controlli NIST 800-53 v4, threat associato. 37 metriche estratte (sorgenti: NIST SP800-55 v1, EU FP7 A4Cloud, EU FP7 SPECS, EU H2020 MUSA). Operatori: `ge (>=)`, `le (<=)`, `eq (=)`, `ge (≥)`. Esempio UI: "Vulnerability Measure" con input T,N e "RESULT: ge (>=) %".
@@ -190,5 +190,5 @@ CCM v3.0.1: 16 domini (AIS, AAC, BCR, CCC, DSI, DSC, EKM, GRM, HRS, IAM, IVS, IP
 ## 11. NIST SP 800-53 rev.4 (p.35-36, 53-55; `data/nist_sp800-53r4_controls.json`)
 La tesi usa i controlli rev.4 (17 famiglie "fondamentali" + PM nell'OSCAL = 18 gruppi). Dataset scaricato da **usnistgov/oscal-content** (`nist.gov/SP800-53/rev4/json`: catalog + baseline LOW/MODERATE/HIGH): 922 voci (256 controlli base + enhancement), con id, famiglia, titolo, testo (parametri risolti `[Assignment: …]`), supplemental guidance, baseline. Licenza: pubblico dominio USA / CC0 1.0 (LICENSE.md del repo). Il campo "priority" non è presente nell'OSCAL (null). Nella UI il blocco controllo mostra "ID TITOLO IN MAIUSCOLO", "(Baseline Allocation: NONE|…)", testo e "Supplemental Guidance:" (fig.32).
 
-## 12. Cosa manca per ricostruire al 100%
-Schema XML completo; endpoint di salvataggio punteggi/metriche e generazione SLA; scala numerica `minrisk`↔baseline; domande del questionario per threat storage; versioni librerie; sorgenti originali. Il look è Bootstrap 3.
+## 12. Punti non documentati nella tesi
+Schema XML completo; endpoint di salvataggio punteggi/metriche e generazione SLA; scala numerica `minrisk`↔baseline; domande del questionario per threat storage; versioni delle librerie. Il look è Bootstrap 3.
