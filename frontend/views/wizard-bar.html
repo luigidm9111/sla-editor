@@ -1,0 +1,26 @@
+<h1 class="text-center wizard-title">Security SLA Wizard</h1>
+
+<!-- desktop / tablet: original chevron bar (fig. 21) -->
+<ul class="wizard-steps hidden-xs list-unstyled">
+  <li ng-repeat="s in STEPS" ng-class="{active: $index + 1 == wizardStep(), done: canGoTo($index)}">
+    <a href="" ng-click="go($index)">{{s.label}}</a>
+  </li>
+</ul>
+
+<!-- phones: single indicator + progress bar + collapsible list -->
+<div class="wizard-steps-xs visible-xs-block">
+  <button type="button" class="btn btn-default btn-block step-indicator" ng-click="toggleSteps()" aria-expanded="{{stepsOpen}}">
+    <span class="step-count">Step {{wizardStep()}}/{{STEPS.length}}</span> &ndash; {{STEPS[wizardStep()-1].label}}
+    <span class="caret"></span>
+  </button>
+  <div class="progress">
+    <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="8"
+         ng-attr-aria-valuenow="{{wizardStep()}}" ng-style="{width: (wizardStep()*100/STEPS.length) + '%'}"></div>
+  </div>
+  <div class="list-group" ng-show="stepsOpen">
+    <a href="" class="list-group-item" ng-repeat="s in STEPS" ng-click="go($index)"
+       ng-class="{active: $index + 1 == wizardStep(), disabled: !canGoTo($index) && $index + 1 != wizardStep()}">
+      {{$index + 1}}. {{s.label}}
+    </a>
+  </div>
+</div>

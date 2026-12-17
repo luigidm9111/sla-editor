@@ -1,0 +1,33 @@
+<div class="panel panel-default">
+  <div class="panel-heading"><h1>Security Metrics Selection (2) - Metrics for Threats</h1></div>
+  <div class="panel-body">
+    <div class="alert alert-danger" ng-if="error">{{error}}</div>
+    <div class="well">If there are associated metrics with your chosen Threats, for each of them you must enter the appropriate parameters.</div>
+    <p class="text-muted" ng-if="loading">Loading&hellip;</p>
+    <div ng-repeat="c in comps">
+      <h3 class="comp-title metrics-title">Metrics for Component: {{c.name}} ({{c.type}})</h3>
+      <div ng-repeat="cat in c.cats" class="stride-sec">
+        <div class="stride-bar" ng-class="{empty: !cat.items.length, open: cat.open}" ng-click="cat.items.length && (cat.open = !cat.open)">
+          {{cat.stride}}: {{cat.items.length}} <span class="caret visible-xs-inline-block" ng-if="cat.items.length"></span>
+        </div>
+        <div class="stride-items" ng-class="{open: cat.open}">
+          <div class="table-responsive" ng-if="cat.items.length">
+            <table class="table table-bordered metrics-table table-cards">
+              <tbody>
+                <tr ng-repeat="m in cat.items">
+                  <td class="mchk"><input type="checkbox" ng-model="m.st.sel" ng-change="changed()" aria-label="Select {{m.name}}"></td>
+                  <td class="mname"><b>{{m.name}}</b><br><small ng-if="m.threat">Valid for Threat: {{m.threat}}</small></td>
+                  <td class="mdesc">{{m.desc}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step-footer sticky-actions">
+      <span class="user-note">{{Store.state.user.name}} {{Store.state.user.surname}} {{Store.state.user.id}}</span>
+      <button type="button" class="btn btn-primary" ng-click="build()">Save and build SLAs</button>
+    </div>
+  </div>
+</div>

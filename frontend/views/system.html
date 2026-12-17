@@ -1,0 +1,87 @@
+<div class="panel panel-default">
+  <div class="panel-heading"><h1>System Components</h1></div>
+  <div class="panel-body">
+    <div class="well">Add to list all the components that characterize your system.</div>
+
+    <form name="f" novalidate ng-submit="add()">
+      <table class="table form-table">
+        <tr>
+          <td class="lbl"><label for="cname">Component Name</label></td>
+          <td>
+            <input id="cname" type="text" class="form-control" ng-model="form.name" maxlength="45" autocomplete="off">
+            <span class="req" ng-show="submitted && !form.name.trim()">Required!</span>
+            <span class="req" ng-show="submitted && form.name.trim() && duplicate()">A component with this name already exists!</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="lbl"><label for="ctype">Component Type</label>
+            <span class="req" ng-show="submitted && !form.type"><br class="hidden-xs">Required!</span></td>
+          <td>
+            <select id="ctype" class="form-control type-select" ng-model="form.type"
+                    ng-options="c for c in categories"><option value=""></option></select>
+          </td>
+        </tr>
+        <tr>
+          <td class="lbl"><label for="cdesc">Description</label></td>
+          <td><textarea id="cdesc" class="form-control" rows="8" ng-model="form.description"></textarea></td>
+        </tr>
+        <tr><td colspan="2"><button type="submit" class="btn btn-primary">Add Component</button></td></tr>
+      </table>
+    </form>
+
+    <div class="table-responsive">
+      <table class="table table-striped components-table table-cards">
+        <thead><tr><th>Id</th><th>Component Name</th><th>Type</th><th>Description</th><th></th></tr></thead>
+        <tbody>
+          <tr ng-repeat="c in components">
+            <td data-label="Id">{{c.id}}</td>
+            <td data-label="Component Name">{{c.name}}</td>
+            <td data-label="Type">{{c.type}}</td>
+            <td data-label="Description">{{c.description.trim() || 'Nessuna descrizione disponibile'}}</td>
+            <td class="actions">
+              <button type="button" class="btn btn-primary" ng-click="properties(c)">Properties</button>
+              <button type="button" class="btn btn-primary" ng-click="remove(c)">Delete</button>
+            </td>
+          </tr>
+          <tr ng-if="!components.length && !loading"><td colspan="5" class="text-muted empty-row">No components yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="well">
+      <p>Insert a picture that represents the entire system.</p>
+      <input id="schemeFile" type="file" accept="image/jpeg,image/png">
+      <button type="button" class="btn btn-primary" ng-click="upload()">Upload</button>
+      <p class="req" ng-show="upErr">{{upErr}}</p>
+      <img class="img-responsive scheme-img" ng-if="schemeOk" ng-src="{{schemeUrl}}" alt="System scheme" onload="this.style.display=''" onerror="this.style.display='none'">
+    </div>
+
+    <div class="step-footer">
+      <span class="user-note">{{Store.state.user.name}} {{Store.state.user.surname}} {{Store.state.user.id}}</span>
+      <button type="button" class="btn btn-primary" ng-click="next()" ng-disabled="!components.length">Next</button>
+    </div>
+  </div>
+</div>
+
+<div ng-if="modal.open">
+  <div class="modal fade in" style="display:block" role="dialog" aria-modal="true" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h4 class="modal-title">To better characterize your component, please answer the questionnaire below.</h4></div>
+        <div class="modal-body">
+          <table class="table table-striped questionnaire table-cards-q">
+            <tr ng-repeat="q in questions">
+              <td class="qtext">{{q.text}}</td>
+              <td class="qans">
+                <select class="form-control" ng-model="modal.answers[$index]" ng-options="o.v as o.l for o in yn"
+                        aria-label="{{q.text}}"></select>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-link close-link" ng-click="close()">Close</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade in"></div>
+</div>

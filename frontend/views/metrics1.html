@@ -1,0 +1,46 @@
+<div class="panel panel-default">
+  <div class="panel-heading"><h1>Security Metrics Selection (1) - Metrics for Controls</h1></div>
+  <div class="panel-body">
+    <p class="text-muted" ng-if="loading">Loading&hellip;</p>
+    <div ng-repeat="c in comps">
+      <h3 class="comp-title metrics-title">Metrics for Component: {{c.name}} ({{c.type}})</h3>
+      <div class="well ctl-link">
+        <a href="" ng-click="showCtl[c.id] = !showCtl[c.id]"><span class="blue">Click here</span></a> to show/hide all the Security Controls that you have selected.
+        <div class="table-responsive" ng-show="showCtl[c.id]">
+          <table class="table table-condensed plain-table">
+            <thead><tr><th>ID</th><th>Name</th><th>Component</th></tr></thead>
+            <tbody><tr ng-repeat="k in c.controls"><td>{{k.id}}</td><td>{{k.name}}</td><td>{{c.name}}</td></tr>
+              <tr ng-if="!c.controls.length"><td colspan="3" class="text-muted">No controls selected.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="req" ng-if="!c.metrics.length">There aren't Metrics associated with the chosen controls.</p>
+      <div class="table-responsive" ng-if="c.metrics.length">
+        <table class="table table-bordered metrics-table table-cards">
+          <tbody>
+            <tr ng-repeat="m in c.metrics">
+              <td class="mchk"><input type="checkbox" ng-model="m.st.sel" ng-change="changed()" aria-label="Select {{m.name}}"></td>
+              <td class="mname"><b>{{m.name}}</b><br><small ng-if="m.nist">Valid for Controls: {{m.nist}}</small></td>
+              <td class="mdesc">
+                <details><summary class="visible-xs">Description</summary>{{m.desc}}</details>
+                <span class="hidden-xs">{{m.desc}}</span>
+                <div class="minputs">
+                  <b>INPUT VALUES:</b>
+                  <div class="mrow">
+                    <label ng-if="hasIn(m.in1)">{{label(m.in1, 1)}}= <input type="number" class="form-control input-sm" ng-model="m.st.v1" ng-change="changed()"></label>
+                    <label ng-if="hasIn(m.in2)">{{label(m.in2, 2)}}= <input type="number" class="form-control input-sm" ng-model="m.st.v2" ng-change="changed()"></label>
+                    <span class="mres">RESULT: {{m.op}} {{m.unit}}</span>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="step-footer sticky-actions">
+      <span class="user-note">{{Store.state.user.name}} {{Store.state.user.surname}} {{Store.state.user.id}}</span>
+      <button type="button" class="btn btn-primary" ng-click="next()">Next</button>
+    </div>
+  </div>
+</div>

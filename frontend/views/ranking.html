@@ -1,0 +1,62 @@
+<div class="panel panel-default" ng-click="hideTip()">
+  <div class="panel-heading"><h1>Risk Rating</h1></div>
+  <div class="panel-body">
+    <div class="alert alert-danger" ng-if="error">{{error}}</div>
+    <div class="well">
+      <p>By following the approach here, it is possible to estimate the severity of all of these risks to the business and make an informed decision about what to do about those risks. Having a system in place for rating risks will save time and eliminate arguing about priorities. This system will help to ensure that the business doesn't get distracted by minor risks while ignoring more serious risks that are less well understood.</p>
+      <p><a href="https://www.owasp.org/index.php/OWASP_Risk_Rating_Methodology" target="_blank" rel="noopener">(Reference: The OWASP Risk Rating Methodology)</a></p>
+      <p>According to the <a href="https://msdn.microsoft.com/en-us/library/ee823878(v=cs.20).aspx" target="_blank" rel="noopener">STRIDE Methodology</a>, the Threats previously selected are grouped in 6 categories:</p>
+      <ul class="stride-list"><li ng-repeat="s in Data.stride">{{s}}</li></ul>
+      <p>Below are shown only the STRIDE categories corresponding to the selected threats: for each of them, insert the appropriate values to assess likelihood and impact overall system. At the end, you'll get an overall risk level according to the scale shown below:</p>
+      <div class="risk-scale">
+        <span ng-repeat="l in legend" ng-style="{'background-color': Data.levelColor[l]}"><b class="full">{{l}}</b><b class="abbr">{{l.split(' ').map(first).join('')}}</b></span>
+      </div>
+      <p class="tips">TIPS: if you hover the mouse over each field, you can view additional information!</p>
+      <p class="tips tips-touch">TIPS: tap a field label to view additional information.</p>
+      <p><strong>Do you want to evaluate the risks for every Threat instead of evaluating the STRIDE categories?</strong></p>
+      <div class="btn-group yn-toggle" role="group">
+        <button type="button" class="btn" ng-class="mode==='stride' ? 'btn-primary active' : 'btn-default'" ng-click="setMode('stride')">NO</button>
+        <button type="button" class="btn" ng-class="mode==='threat' ? 'btn-primary active' : 'btn-default'" ng-click="setMode('threat')">YES</button>
+      </div>
+    </div>
+
+    <div ng-repeat="c in comps">
+      <h3 class="text-center comp-title">{{c.name}} ({{c.type}})</h3>
+      <p class="text-muted text-center" ng-if="!c.blocks.length">No threats selected for this component.</p>
+      <div class="risk-block" ng-repeat="b in c.blocks">
+        <div class="risk-cat">{{b.label}} <span class="level-badge visible-xs-inline" ng-style="{'background-color': b.res.color}">{{b.res.level}}</span></div>
+        <div class="risk-body">
+          <div class="risk-result">
+            <div class="overall" ng-style="{color: b.res.color}">OVERALL RISK SEVERITY = {{b.res.level}}</div>
+            <div class="lk"><span>LIKELIHOOD = {{fmt(b.res.likelihood)}}</span><span>IMPACT = {{fmt(b.res.impact)}}</span></div>
+          </div>
+          <div class="row risk-groups">
+            <div class="col-xs-12 col-sm-6 col-md-3 risk-group" ng-repeat="g in Data.groups" ng-init="gi = $index" ng-class="{open: b.open[gi]}">
+              <h5 class="group-title" ng-click="b.open[gi] = !b.open[gi]">{{g.name}} <span class="caret visible-xs-inline-block"></span></h5>
+              <div class="group-body">
+                <div class="factor" ng-repeat="fi in g.factors" ng-init="f = Data.factors[fi]">
+                  <label class="factor-name" for="f{{c.id}}-{{b.key}}-{{fi}}" ng-click="showTip(b, fi, $event)" ng-mouseenter="showTip(b, fi)">{{f.name}}</label>
+                  <input id="f{{c.id}}-{{b.key}}-{{fi}}" type="number" min="0" max="9" step="1" inputmode="numeric" class="form-control input-sm factor-in"
+                         ng-model="b.values[fi]" ng-change="recalc(b)" ng-focus="showTip(b, fi)" ng-click="$event.stopPropagation()">
+                  <div class="risk-tip" ng-if="isTip(b, fi)" ng-click="$event.stopPropagation()">
+                    <button type="button" class="close visible-xs" ng-click="hideTip()" aria-label="Close">&times;</button>
+                    <strong>{{f.name}}</strong><br>{{f.q}} {{f.o}}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-footer sticky-actions">
+      <span class="user-note">{{Store.state.user.name}} {{Store.state.user.surname}} {{Store.state.user.id}}</span>
+      <span>
+        <button type="button" class="btn btn-primary" ng-click="save()">Save</button>
+        <button type="button" class="btn btn-default" ng-click="reset()">Reset</button>
+        <button type="button" class="btn btn-primary" ng-click="next()" ng-show="saved">Next</button>
+      </span>
+    </div>
+  </div>
+</div>
