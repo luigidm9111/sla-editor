@@ -1,0 +1,9 @@
+# Da aggiungere a /home/hermes/caddy/Caddyfile (backup prima; poi: caddy validate && reload)
+slaeditor.89.167.94.138.sslip.io {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:9190
+}

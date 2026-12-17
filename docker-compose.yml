@@ -1,0 +1,29 @@
+# Uso: cp .env.example .env && (edita le password) && docker compose up -d --build   -> http://127.0.0.1:8080/
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-slaeditor}
+      MARIADB_USER: ${DB_USER:-slaeditor}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?imposta DB_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?imposta DB_ROOT_PASSWORD in .env}
+    command: ["--character-set-server=utf8mb4", "--innodb-buffer-pool-size=24M", "--performance-schema=OFF"]
+    volumes: [dbdata:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DB_URL: ${DB_URL}
+      DB_USER: ${DB_USER:-slaeditor}
+      DB_PASSWORD: ${DB_PASSWORD}
+      AUTH_REQUIRED: ${AUTH_REQUIRED:-false}
+    ports: ["127.0.0.1:8080:8080"]
+volumes:
+  dbdata:

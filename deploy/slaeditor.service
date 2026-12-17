@@ -1,0 +1,22 @@
+# /etc/systemd/system/slaeditor.service
+[Unit]
+Description=SLA Editor (Spring MVC WAR eseguibile, low-mem)
+After=network-online.target mariadb.service
+Wants=mariadb.service
+
+[Service]
+User=hermes
+# contiene DB_URL, DB_USER, DB_PASSWORD (chmod 600)
+EnvironmentFile=/home/hermes/.hermes/ws-secrets/slaeditor.env
+Environment=PORT=9190 BIND_ADDRESS=127.0.0.1
+WorkingDirectory=/home/hermes/.hermes/workspace/projects/slaeditor
+ExecStart=/usr/bin/java -Xms32m -Xmx128m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss512k -XX:MaxMetaspaceSize=96m -XX:+ExitOnOutOfMemoryError -jar slaeditor.war
+Restart=on-failure
+RestartSec=5
+Nice=5
+MemoryMax=320M
+NoNewPrivileges=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
