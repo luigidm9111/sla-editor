@@ -30,6 +30,7 @@
     r('/metrics1', 'metrics1', 'Metrics1Ctrl');
     r('/metrics2', 'metrics2', 'Metrics2Ctrl');
     r('/sla',      'sla',      'SlaCtrl');
+    r('/assistant','assistant','AssistantCtrl');
     $routeProvider.otherwise({ redirectTo: '/welcome' });
 
     // Network / server failures are surfaced to the user: no fake fallback data.
@@ -56,6 +57,7 @@
   }]);
 
   app.controller('MainCtrl', ['$scope', '$location', 'STEPS', 'Store', function ($scope, $location, STEPS, Store) {
+    $scope.isAssistant = function () { return $location.path() === '/assistant'; };
     $scope.isHome = function () { return $location.path() === '/welcome' || $location.path() === '/uml'; };
     // 1-based index of the current wizard step, 0 outside the wizard
     $scope.wizardStep = function () {

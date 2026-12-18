@@ -39,6 +39,52 @@
     return true;
   }
 
+  /* ---------- AI Threat Modeling Assistant (update 2026) ---------- */
+  app.controller('AssistantCtrl', ['$scope', '$location', '$timeout', 'Api', 'Store', function ($scope, $location, $timeout, Api, Store) {
+    $scope.user = Store.state.user;
+    $scope.status = null;
+    $scope.catalog = null;
+    $scope.msgs = [];
+    $scope.input = '';
+    $scope.busy = false;
+    $scope.quick = [
+      'Proponi i threat STRIDE per i miei componenti',
+      'Quali rischi AI/LLM 2026 devo considerare?',
+      'Suggerisci controlli NIST SP 800-53 r5 per i threat piu\' critici',
+      'Suggest STRIDE threats for my components'
+    ];
+    Api.assistantStatus().then(function (s) { $scope.status = s; });
+    Api.assistantCatalog().then(function (c) { $scope.catalog = c; });
+
+    function scroll() { $timeout(function () { var b = document.getElementById('chatBox'); if (b) { b.scrollTop = b.scrollHeight; } }, 0); }
+
+    $scope.send = function (text) {
+      var t = (text || $scope.input || '').trim();
+      if (!t || $scope.busy || !$scope.user) { return; }
+      var hist = $scope.msgs.filter(function (m) { return !m.err; }).map(function (m) { return { role: m.role, content: m.text }; });
+      $scope.msgs.push({ role: 'user', text: t });
+      $scope.input = '';
+      $scope.busy = true;
+      scroll();
+      Api.assistantChat($scope.user.id, t, hist).then(function (r) {
+        $scope.msgs.push({ role: 'assistant', text: r.reply, suggestions: r.suggestions || [], notConfigured: !r.configured, applied: {} });
+      }, function (rej) {
+        $scope.msgs.push({ role: 'assistant', err: true, text: 'Request failed' + (rej && rej.status > 0 ? ' (' + rej.status + ')' : '') + '.' });
+      }).finally(function () { $scope.busy = false; scroll(); });
+    };
+
+    // Explicit user action: marks the proposed threats in the wizard selection. Nothing is saved until the user saves in "Threat Modeling".
+    $scope.apply = function (m, s) {
+      var sel = Store.state.threats[s.componentId] = Store.state.threats[s.componentId] || {};
+      s.threats.forEach(function (t) { sel[t.id] = true; });
+      Store.state.saved.threats = false;
+      Store.save();
+      m.applied[s.componentId] = true;
+    };
+    $scope.goThreats = function () { $location.path('/threats'); };
+    $scope.anyApplied = function () { return $scope.msgs.some(function (m) { return m.applied && Object.keys(m.applied).length; }); };
+  }]);
+
   /* ---------- 0. Welcome / UML ---------- */
   app.controller('WelcomeCtrl', ['$scope', function ($scope) { }]);
 

@@ -16,7 +16,7 @@ import java.util.Set;
 public class AuthInterceptor implements HandlerInterceptor {
     public static final String UID = "sla.uid";
     public static final String TOKEN = "sla.token";
-    private static final Set<String> PUBLIC = Set.of("categories", "health", "auth/register", "auth/login", "riskfactors", "risk/calc");
+    private static final Set<String> PUBLIC = Set.of("categories", "health", "auth/register", "auth/login", "riskfactors", "risk/calc", "assistant/status", "assistant/catalog2026");
     private final UserService users;
     private final boolean required;
     private final String base;

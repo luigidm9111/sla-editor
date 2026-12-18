@@ -77,6 +77,46 @@ Non sono implementati il confronto fra provider e l'istanziazione automatica del
 ### Licenza e crediti
 Codice sotto **licenza MIT** (vedi [`LICENSE`](LICENSE)). I dati NIST SP 800-53 r4 sono **di pubblico dominio** (US Gov). CSA CCM: sono inclusi solo nomi di dominio e ID dei controlli (riferimenti), soggetti ai termini CSA; i dati OWASP sono CC BY-SA 4.0. Elenco completo di componenti e licenze di terzi in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) (la MIT vale solo per il codice originale). Crediti: progetti SPECS/MUSA; NIST, OWASP, CSA. Dati personali e identificativi dell'autore sono stati rimossi dal repository.
 
+## Update 2026 – AI Threat Modeling Assistant
+
+**Obiettivo.** Affiancare al wizard classico un **threat modeling self-service con agente AI**: l'utente descrive il sistema nel wizard e l'assistente, leggendo i componenti dal database, propone threat STRIDE, controlli NIST SP 800-53 Rev. 5 e le categorie di rischio AI/LLM e cloud del 2026. Nulla viene applicato in automatico: i threat proposti entrano nel wizard solo con l'azione esplicita **«Apply to wizard»** e vanno poi rivisti e salvati nel passo *Threat Modeling*.
+
+| | |
+|---|---|
+| ![Passo System](docs/img/ai-01-system.png) | ![Assistente](docs/img/ai-02-assistant.png) |
+| ![Risposta](docs/img/ai-03-chat-answer.png) | ![Suggerimenti e catalogo 2026](docs/img/ai-04-suggestions.png) |
+| ![Threat pre-compilati](docs/img/ai-05-threats-prefilled.png) | ![SLA finale](docs/img/ai-06-sla.png) |
+
+### Architettura
+```mermaid
+flowchart LR
+  U[Browser<br/>AngularJS + Bootstrap 3] -->|REST| API[Spring MVC<br/>/SLAEDITOR/rest]
+  API --> DB[(MariaDB/MySQL<br/>componenti, threat, controlli)]
+  API --> AS[AssistantService<br/>contesto + validazione]
+  AS --> CAT[ai_cloud_threats_2026.json<br/>categorie + mapping NIST]
+  AS --> P{AiProvider<br/>SLA_AI_PROVIDER}
+  P -->|openai| O[API compatibile OpenAI]
+  P -->|hermes| H[Profilo Hermes dedicato<br/>loopback + chiave]
+  P -->|none| N[Assistente non configurato<br/>UI sempre funzionante]
+```
+Endpoint: `POST /rest/assistant/chat`, `GET /rest/assistant/status`, `GET /rest/assistant/catalog2026` (dettagli in `backend/BACKEND.md`). Il backend valida ogni suggerimento: id di componenti e threat non presenti nel database o non applicabili al tipo di componente vengono scartati, e gli id dei controlli devono avere il formato NIST.
+
+### Configurazione del provider (variabili d'ambiente, nessun segreto nel repo)
+| Variabile | Significato |
+|---|---|
+| `SLA_AI_PROVIDER` | `openai`, `hermes` oppure `none` (default) |
+| `OPENAI_API_BASE`, `OPENAI_API_KEY`, `OPENAI_MODEL` | provider `openai`: qualsiasi endpoint compatibile OpenAI (`/chat/completions`) |
+| `HERMES_API_BASE`, `HERMES_API_KEY`, `HERMES_MODEL` | provider `hermes`: endpoint OpenAI-compatible di un profilo [Hermes Agent](https://hermes-agent.nousresearch.com/docs) dedicato, in loopback con chiave |
+| `SLA_AI_MAX_TOKENS`, `SLA_AI_TIMEOUT_SEC` | limiti della risposta |
+
+Senza provider l'interfaccia mostra «assistente non configurato» e il wizard classico funziona normalmente.
+
+### Dati 2026
+`backend/src/main/resources/data/ai_cloud_threats_2026.json`: 16 categorie sintetiche di minacce AI e cloud (scritte per il progetto, non copiate) con riferimenti ai framework e mapping suggerito verso controlli NIST SP 800-53 Rev. 5 e categorie NIST CSF 2.0. Fonti: OWASP Top 10 for LLM Applications 2025, OWASP Top 10 for Agentic Applications 2026, MITRE ATLAS, NIST AI RMF 1.0, NIST AI 600-1 (Generative AI Profile), NIST CSF 2.0, NIST SP 800-53 Rev. 5, CSA AI Controls Matrix (AICM). Il mapping è un punto di partenza da validare per ogni sistema.
+
+## Autore e contributo
+Luigi ha sviluppato **l'intero codice** dell'applicazione, oltre allo **studio teorico** alla base (metodologia di threat modeling e SLA di sicurezza), e si è occupato della **gestione infrastrutturale completa su cloud** con la pipeline di deploy (allora su Heroku, con repository e pipeline Bitbucket).
+
 ## English
 
 ### The project
@@ -110,6 +150,31 @@ Provider comparison and automatic SLA instantiation are not implemented. The num
 
 ### License and credits
 **MIT** ([`LICENSE`](LICENSE)). NIST SP 800-53 r4 data is **public domain**; CSA CCM: only domain names/control IDs (references), under CSA terms; OWASP data CC BY-SA 4.0. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for every third-party component and license (MIT applies only to original code). Credits: SPECS/MUSA projects, NIST, OWASP, CSA. Personal data has been removed from this repository.
+
+## Update 2026 – AI Threat Modeling Assistant
+
+**Goal.** Add a **self-service threat modeling workflow driven by an AI agent** next to the classic wizard: the user describes the system in the wizard and the assistant, reading the components from the database, proposes STRIDE threats, NIST SP 800-53 Rev. 5 controls and the 2026 AI/LLM and cloud risk categories. Nothing is applied automatically: proposed threats enter the wizard only through the explicit **"Apply to wizard"** action and must then be reviewed and saved in the *Threat Modeling* step.
+
+Screenshots: see the table above (`docs/img/ai-01` … `ai-06`).
+
+### Architecture
+Same diagram as above. Endpoints: `POST /rest/assistant/chat`, `GET /rest/assistant/status`, `GET /rest/assistant/catalog2026` (see `backend/BACKEND.md`). The backend validates every suggestion: component and threat ids that are not in the database or not applicable to the component type are discarded, and control ids must match the NIST format.
+
+### Provider configuration (environment variables, no secrets in the repo)
+| Variable | Meaning |
+|---|---|
+| `SLA_AI_PROVIDER` | `openai`, `hermes` or `none` (default) |
+| `OPENAI_API_BASE`, `OPENAI_API_KEY`, `OPENAI_MODEL` | `openai` provider: any OpenAI-compatible endpoint (`/chat/completions`) |
+| `HERMES_API_BASE`, `HERMES_API_KEY`, `HERMES_MODEL` | `hermes` provider: OpenAI-compatible endpoint of a dedicated [Hermes Agent](https://hermes-agent.nousresearch.com/docs) profile, on loopback with an API key |
+| `SLA_AI_MAX_TOKENS`, `SLA_AI_TIMEOUT_SEC` | response limits |
+
+Without a provider the UI shows "assistant not configured" and the classic wizard works normally.
+
+### 2026 data
+`backend/src/main/resources/data/ai_cloud_threats_2026.json`: 16 synthetic AI and cloud threat categories (written for this project, not copied) with framework references and a suggested mapping to NIST SP 800-53 Rev. 5 controls and NIST CSF 2.0 categories. Sources: OWASP Top 10 for LLM Applications 2025, OWASP Top 10 for Agentic Applications 2026, MITRE ATLAS, NIST AI RMF 1.0, NIST AI 600-1 (Generative AI Profile), NIST CSF 2.0, NIST SP 800-53 Rev. 5, CSA AI Controls Matrix (AICM). The mapping is a starting point to validate for each system.
+
+## Author and contribution
+Luigi developed the **entire codebase**, in addition to the **theoretical study** behind it (threat modeling methodology and security SLAs), and handled the **complete cloud infrastructure management** with the deployment pipeline (at the time on Heroku, with Bitbucket repository and pipeline).
 
 ### Screenshot disponibili
 - `docs/img/d-02-start.png`

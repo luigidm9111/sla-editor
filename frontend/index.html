@@ -22,7 +22,8 @@
       <div class="navbar-collapse collapse" ng-class="{'in': navOpen}">
         <ul class="nav navbar-nav">
           <li ng-class="{active: isHome()}"><a href="#/welcome" ng-click="restart(); navOpen=false">Home</a></li>
-          <li ng-class="{active: !isHome()}"><a href="#/start" ng-click="navOpen=false">Security SLA Wizard</a></li>
+          <li ng-class="{active: !isHome() && !isAssistant()}"><a href="#/start" ng-click="navOpen=false">Security SLA Wizard</a></li>
+          <li ng-class="{active: isAssistant()}"><a href="#/assistant" ng-click="navOpen=false"><span class="glyphicon glyphicon-comment" aria-hidden="true"></span> AI Assistant</a></li>
         </ul>
       </div>
     </div>

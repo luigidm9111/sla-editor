@@ -49,6 +49,20 @@ Origine: `[T]` = presente nell'API della tesi (App. C), `[E]` = estensione.
 
 *In `AUTH_REQUIRED=true` tutto ciò che non è nella lista pubblica richiede il token.
 
+## AI Threat Modeling Assistant (update 2026) [E]
+Base `/SLAEDITOR/rest/assistant`. Provider da `SLA_AI_PROVIDER` (`openai` | `hermes` | `none`, default `none`); vedi variabili sotto.
+
+| Metodo | Path | Body | Risposta | Auth |
+|---|---|---|---|---|
+| GET | `/assistant/status` | – | `{provider, configured, model}` (mai chiavi o URL) | pub |
+| GET | `/assistant/catalog2026` | – | JSON `ai_cloud_threats_2026.json` (categorie AI/cloud 2026 + mapping NIST 800-53 r5 / CSF 2.0) | pub |
+| POST | `/assistant/chat` | `{iduser, message (≤2000), history:[{role:user\|assistant, content}]}` (max 8 messaggi di storia) | `{provider, configured, reply, suggestions:[{componentId, componentName, threats:[{id,name,stride}], controls:[\"AC-6\"], rationale}]}` | own(user) |
+
+- Senza provider configurato `chat` risponde 200 con `configured:false` e un messaggio «assistente non configurato». Errori del provider: 200 con messaggio generico (nessun dettaglio interno).
+- Il contesto (componenti dell'utente, threat applicabili, catalogo 2026) è costruito lato server dal DB; i dati utente sono marcati come dati e non istruzioni. I `suggestions` sono validati: componenti dell'utente, threat applicabili al tipo, id controllo in formato NIST. L'applicazione al wizard è un'azione esplicita del frontend (nessuna scrittura da questo endpoint).
+- Variabili: `SLA_AI_PROVIDER`; `OPENAI_API_BASE` (default `https://api.openai.com/v1`), `OPENAI_API_KEY`, `OPENAI_MODEL`; `HERMES_API_BASE`, `HERMES_API_KEY`, `HERMES_MODEL`; `SLA_AI_MAX_TOKENS` (1500), `SLA_AI_TIMEOUT_SEC` (90). Al massimo 2 richieste AI concorrenti.
+- Test: `AssistantServiceTest` (provider none, validazione suggerimenti, errore provider) e `ApiIntegrationTest.assistantNotConfiguredByDefault`.
+
 ## Configurazione (variabili d'ambiente, nessun segreto nel repo)
 `PORT` (8080), `BIND_ADDRESS` (127.0.0.1), `STATIC_DIR`, `DB_URL`, `DB_USER` (default `slaeditor`), `DB_PASSWORD`, `DB_POOL_MAX` (3), `AUTH_REQUIRED` (false), `TOKEN_TTL_HOURS` (24). Esempio: `src/main/resources/application.properties.example`. Schema e dati (`schema.sql`, `data/*.json`) sono applicati/caricati da `SeedService` all'avvio (idempotente).
 

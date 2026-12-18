@@ -304,3 +304,17 @@ textarea.sla-xml { width: 100%; height: 330px; background: #eee; font-family: "H
 @media (max-width: 767px) {
   .sla-btns .btn { display: flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; }
 }
+
+/* AI Assistant (update 2026) */
+.assistant .provider-ind { font-size: 13px; line-height: 1.8; }
+.chat-box { height: 360px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; padding: 12px; background: #fafafa; margin-bottom: 10px; }
+.chat-msg { margin-bottom: 10px; display: flex; }
+.chat-msg.user { justify-content: flex-end; }
+.chat-bubble { max-width: 85%; padding: 8px 12px; border-radius: 8px; background: #fff; border: 1px solid #ddd; }
+.chat-msg.user .chat-bubble { background: #337ab7; border-color: #2e6da4; color: #fff; }
+.chat-text { white-space: pre-wrap; word-wrap: break-word; }
+.chat-err { border-color: #d9534f; color: #a94442; }
+.chat-sugg { margin-top: 10px; padding: 8px; border: 1px solid #cde; border-radius: 4px; background: #f4f9fd; color: #333; }
+.quick-row .btn { margin: 0 6px 6px 0; white-space: normal; text-align: left; }
+.chat-form { margin-top: 6px; }
+@media (max-width: 767px) { .chat-box { height: 300px; } .chat-bubble { max-width: 95%; } .assistant .provider-ind { float: none !important; display: block; margin-top: 6px; } }
