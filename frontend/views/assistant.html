@@ -1,0 +1,78 @@
+<div class="panel panel-default assistant">
+  <div class="panel-heading">
+    <h1>AI Threat Modeling Assistant
+      <small class="pull-right provider-ind" ng-if="status">
+        <span class="label" ng-class="status.configured ? 'label-success' : 'label-default'">
+          <span class="glyphicon glyphicon-flash" aria-hidden="true"></span>
+          provider: {{status.provider}}<span ng-if="status.configured && status.model"> &middot; {{status.model}}</span>
+          &middot; {{status.configured ? 'active' : 'not configured'}}
+        </span>
+      </small>
+    </h1>
+  </div>
+  <div class="panel-body">
+    <div class="well">
+      Self-service threat modeling with an AI agent. The assistant reads the components you entered in the wizard, proposes STRIDE threats
+      and NIST SP 800-53 Rev. 5 controls, and also covers the 2026 AI/LLM and cloud risk categories. Suggestions are applied to the wizard
+      only when you click <strong>Apply to wizard</strong>; you review and save them in the Threat Modeling step.
+    </div>
+
+    <div class="alert alert-warning" ng-if="!user">
+      Register your name in the <a href="#/start">Start</a> step first so the assistant can read your components.
+    </div>
+    <div class="alert alert-info" ng-if="status && !status.configured">
+      <strong>Assistant not configured.</strong> No AI provider is set on this server (<code>SLA_AI_PROVIDER</code>). The classic wizard keeps working normally.
+    </div>
+
+    <div class="chat-box" id="chatBox" aria-live="polite">
+      <p class="text-muted chat-empty" ng-if="!msgs.length">Ask a question or pick a quick suggestion below.</p>
+      <div class="chat-msg" ng-repeat="m in msgs" ng-class="m.role">
+        <div class="chat-bubble" ng-class="{'chat-err': m.err}">
+          <div class="chat-text">{{m.text}}</div>
+          <div class="chat-sugg" ng-repeat="s in m.suggestions">
+            <div class="chat-sugg-head"><strong>{{s.componentName}}</strong></div>
+            <ul class="list-unstyled">
+              <li ng-repeat="t in s.threats"><span class="label label-primary">{{t.stride}}</span> {{t.name}}</li>
+            </ul>
+            <p ng-if="s.controls.length" class="small"><strong>NIST 800-53 r5:</strong> {{s.controls.join(', ')}}</p>
+            <p ng-if="s.rationale" class="small text-muted">{{s.rationale}}</p>
+            <button type="button" class="btn btn-success btn-sm" ng-disabled="m.applied[s.componentId] || !s.threats.length" ng-click="apply(m, s)">
+              {{m.applied[s.componentId] ? 'Applied to wizard' : 'Apply to wizard'}}
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="chat-msg assistant" ng-if="busy"><div class="chat-bubble text-muted">Thinking&hellip;</div></div>
+    </div>
+
+    <div class="quick-row">
+      <button type="button" class="btn btn-default btn-sm" ng-repeat="q in quick" ng-click="send(q)" ng-disabled="busy || !user">{{q}}</button>
+    </div>
+
+    <form class="chat-form" ng-submit="send()">
+      <div class="input-group">
+        <input type="text" class="form-control" ng-model="input" maxlength="2000" placeholder="Describe your system or ask about a threat&hellip;" ng-disabled="!user" aria-label="Message">
+        <span class="input-group-btn"><button class="btn btn-primary" type="submit" ng-disabled="busy || !input || !user">Send</button></span>
+      </div>
+    </form>
+
+    <p class="top-gap" ng-if="anyApplied()">
+      <button type="button" class="btn btn-success" ng-click="goThreats()">Review in Threat Modeling &raquo;</button>
+    </p>
+  </div>
+</div>
+
+<div class="panel panel-default" ng-if="catalog">
+  <div class="panel-heading"><h1>2026 AI &amp; cloud threat categories</h1></div>
+  <div class="panel-body">
+    <p class="text-muted small">Synthetic summary with suggested NIST SP 800-53 Rev. 5 / CSF 2.0 mapping (a starting point to validate for each system).</p>
+    <div class="table-responsive">
+      <table class="table table-striped table-condensed">
+        <thead><tr><th>Id</th><th>Category</th><th>STRIDE</th><th>NIST 800-53 r5</th><th>CSF 2.0</th></tr></thead>
+        <tbody><tr ng-repeat="c in catalog.threat_categories">
+          <td>{{c.id}}</td><td>{{c.name}}<br><small class="text-muted">{{c.framework_refs.join(' · ')}}</small></td><td>{{c.stride}}</td>
+          <td>{{c.nist_800_53_r5.join(', ')}}</td><td>{{c.nist_csf_2_0.join(', ')}}</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>

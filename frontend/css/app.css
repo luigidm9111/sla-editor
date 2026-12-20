@@ -1,0 +1,320 @@
+/* SLA Editor - look of the 2016 original (Bootstrap 3.3.x defaults) + responsive adaptation.
+   Desktop (>=992px) keeps the original look; everything under "MOBILE" is the phone adaptation. */
+
+body { background: #fff; color: #333; }
+.container { padding-bottom: 10px; }
+.navbar { margin-bottom: 8px; }
+.page-footer { margin: 28px 0 20px; font-size: 12px; color: #333; }
+.page-footer a { color: #337ab7; }
+
+/* ---- generic ---- */
+.panel-heading h1 { margin: 0; font-size: 36px; font-weight: 500; }
+.panel { background-color: #f5f5f5; border-color: #e3e3e3; }
+.panel-default > .panel-heading { background-color: #f5f5f5; }
+.panel > .panel-body { background-color: #fff; }
+.well { background-color: #f5f5f5; border: 1px solid #e3e3e3; }
+.req, .tips, .tips-box { color: #ff0000; }
+.req { font-size: 13px; }
+.tips-box ul { margin: 4px 0 0; padding-left: 20px; }
+.saved-note { margin-left: 10px; color: #3c763d; }
+.fixed-input { max-width: 430px; }
+.comp-title { font-size: 24px; margin: 24px 0 14px; }
+.blue { color: #428bca; }
+.empty-row { text-align: center; }
+.tips-touch { display: none; }
+
+.step-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; flex-wrap: wrap; gap: 8px; }
+.user-note { font-size: 13px; color: #333; }
+
+/* ---- welcome (jumbotron) ---- */
+.jumbotron h1 { font-size: 63px; }
+.jumbotron h2 { font-size: 36px; margin-top: 0; }
+.jumbotron .lead-small { font-size: 12px; margin-bottom: 0; }
+.jumbotron .negotiation { font-size: 12px; margin-bottom: 30px; }
+.jumbotron .negotiation dt { width: auto; float: left; clear: left; margin-right: 20px; text-align: left; }
+.jumbotron .negotiation dd { margin-left: 120px; }
+.jumbotron .negotiation ol { padding-left: 16px; margin: 0; }
+.jumbotron p .btn { font-size: 12px; }
+
+/* ---- wizard chevron bar (fig. 21) ---- */
+.wizard-title { font-size: 36px; margin: 20px 0 12px; font-weight: 500; }
+.wizard-steps { margin: 0 0 18px; padding: 0 0 0 0; overflow: hidden; }
+.wizard-steps li { float: left; margin: 0 2px 6px 0; position: relative; }
+.wizard-steps li a { display: block; height: 34px; line-height: 34px; padding: 0 12px 0 28px; background: #eee; color: #428bca;
+                     position: relative; text-decoration: none; font-size: 14px; cursor: default; }
+.wizard-steps li a:after { content: ""; position: absolute; top: 0; right: -17px; width: 0; height: 0;
+                           border-left: 17px solid #eee; border-top: 17px solid transparent; border-bottom: 17px solid transparent; z-index: 2; }
+.wizard-steps li a:before { content: ""; position: absolute; top: 0; left: 0; width: 0; height: 0;
+                            border-left: 17px solid #fff; border-top: 17px solid transparent; border-bottom: 17px solid transparent; z-index: 1; }
+.wizard-steps li:first-child a { padding-left: 14px; }
+.wizard-steps li:first-child a:before { display: none; }
+.wizard-steps li.active a { background: #428bca; color: #fff; }
+.wizard-steps li.active a:after { border-left-color: #428bca; }
+.wizard-steps li.done a { cursor: pointer; }
+.wizard-steps li.done a:hover { text-decoration: underline; }
+.wizard-steps li:last-child a:after { display: none; }
+.wizard-steps li { margin-right: 20px; }
+
+/* ---- forms / tables (fig. 22) ---- */
+.form-table { background: #f5f5f5; border: 1px solid #e3e3e3; margin-bottom: 18px; }
+.form-table td { vertical-align: middle; border-top: 1px solid #f0f0f0; }
+.form-table .lbl { width: 170px; text-align: center; font-weight: normal; background: #f5f5f5; }
+.form-table .lbl label { font-weight: normal; margin: 0; }
+.type-select { width: 220px; }
+.components-table { border: 1px solid #e3e3e3; background: #f5f5f5; }
+.components-table thead tr { background: #f5f5f5; }
+.components-table td.actions { white-space: nowrap; vertical-align: middle; }
+.components-table td.actions .btn { margin-left: 4px; }
+.scheme-img { margin: 12px 0; border: 1px solid #ddd; }
+.questionnaire td { vertical-align: middle; }
+.questionnaire tr:nth-child(odd) td { background: #f2f2f2; }
+.questionnaire tr:nth-child(even) td { background: #fff; }
+.questionnaire .qans { width: 120px; }
+.modal-title { font-size: 18px; }
+.close-link { font-size: 28px; text-decoration: none; }
+
+/* ---- threats ---- */
+.comp-list { background: #f5f5f5; border: 1px solid #e3e3e3; padding: 10px; min-height: 100px; }
+.comp-list li { padding: 2px 6px; }
+.comp-list li.sel { background: #fff; }
+.threat-table td, .threat-table th { vertical-align: top; }
+.check-lbl { font-weight: normal; display: flex; gap: 8px; align-items: flex-start; margin: 0; cursor: pointer; }
+.check-lbl input[type=checkbox] { margin-top: 3px; transform: scale(1.25); flex: 0 0 auto; }
+.tname small { color: #777; }
+
+/* ---- risk rating (fig. 27-29) ---- */
+.stride-list { margin-bottom: 14px; }
+.risk-scale { display: flex; max-width: 700px; margin: 6px 0 12px; border: 1px solid #ccc; }
+.risk-scale span { flex: 1; text-align: center; color: #000; padding: 4px 0; font-size: 12px; }
+.risk-scale .abbr { display: none; }
+.risk-scale span b { font-weight: normal; }
+.yn-toggle .btn { min-width: 60px; }
+.risk-block { display: table; width: 100%; table-layout: fixed; border-top: 1px solid #ccc; padding: 6px 0; }
+.risk-block > .risk-cat { display: table-cell; width: 120px; vertical-align: middle; font-size: 14px; padding: 6px; word-wrap: break-word; }
+.risk-block > .risk-body { display: table-cell; vertical-align: top; position: relative; }
+.risk-result { text-align: center; font-weight: bold; }
+.risk-result .overall { font-size: 14px; text-transform: uppercase; }
+.risk-result .lk span { display: inline-block; margin: 6px 30px; }
+.risk-groups { margin: 0; }
+.risk-group { padding: 0 8px; }
+.group-title { text-align: center; font-weight: bold; font-size: 14px; margin: 8px 0; }
+.factor { position: relative; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; min-height: 34px; }
+.factor-name { font-weight: normal; color: #428bca; font-size: 14px; margin: 0; cursor: help; line-height: 1.2; flex: 1; }
+.factor-in { width: 48px; flex: 0 0 48px; padding: 2px 3px; text-align: left; }
+.risk-tip { position: absolute; z-index: 20; top: 38px; left: 0; width: 280px; background: #f1f1f1; color: #333; border: 1px solid #ddd; padding: 8px 10px; font-size: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.level-badge { padding: 2px 8px; border-radius: 10px; color: #000; font-size: 11px; margin-left: 6px; }
+.group-body { display: block; }
+.group-title .caret { display: none !important; }
+
+/* ---- risk results table (fig. 30) ---- */
+.results-table { border: 2px solid #000; width: auto; min-width: 60%; }
+.results-table th { font-weight: bold; }
+.results-table .rr-cell { text-align: center; color: #fff; font-weight: bold; font-size: 12px; border: 1px solid #ddd; min-width: 110px; }
+.results-table .sticky-col { background: #fff; }
+
+/* ---- controls (fig. 31-33) ---- */
+.ctl-toolbar { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ctl-toolbar .lists-lbl { font-weight: bold; margin-right: 4px; }
+.ctl-toolbar .btn.is-active { color: #d00; font-weight: bold; }
+.ctl-toolbar .sep { color: #999; }
+.ctl-toolbar .sel-count { margin-left: auto; font-size: 12px; }
+.threat-ctl, .all-cat { margin-bottom: 22px; position: relative; }
+.ctl-head { font-size: 16px; margin: 6px 0; }
+.ctl-card { border: 1px solid #ddd; padding: 8px 10px; margin-bottom: 8px; background: #fff; }
+.ctl-card.picked { background: #f3f8fd; border-color: #b6d2ee; }
+.ctl-title { display: block; }
+.baseline { color: #555; font-size: 12px; }
+.ctl-desc { display: block; margin-top: 4px; font-size: 13px; color: #444; }
+.stride-side { position: absolute; left: 0; top: 40px; width: 34px; text-align: center; font-size: 22px; font-weight: bold; line-height: 1.05; color: #bbb; }
+.stride-side span { display: block; }
+.all-cat .all-list { margin-left: 44px; }
+
+/* ---- metrics (fig. 34-37) ---- */
+.metrics-title { text-align: left; font-size: 18px; font-weight: bold; }
+.metrics-table td { vertical-align: top; }
+.metrics-table .mchk { width: 40px; text-align: center; }
+.metrics-table .mname { width: 24%; }
+.minputs { margin-top: 8px; }
+.mrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+.mrow label { font-weight: normal; display: flex; align-items: center; gap: 4px; margin: 0; }
+.mrow input.form-control { width: 70px; }
+.mres { font-weight: bold; }
+.plain-table, .plain-table td, .plain-table th { border: 0 !important; }
+.ctl-link { background: #f5f5f5; }
+.stride-bar { background: #eee; border: 1px solid #ddd; font-weight: bold; padding: 6px 10px; margin-top: 10px; }
+.stride-bar:not(.empty) { cursor: pointer; }
+.stride-bar.empty { color: #777; font-weight: normal; }
+.stride-items { margin: 6px 0; }
+
+/* ---- SLA (fig. 38-40) ---- */
+.sla-panel { max-width: 760px; margin: 0 auto 20px; }
+.sla-panel .panel-body { background: #fff; }
+.sla-panel .panel-heading h3 { margin: 0; font-size: 22px; text-align: center; }
+.sla-btns { width: 220px; margin: 0 auto 14px; }
+textarea.sla-xml { width: 100%; height: 330px; background: #eee; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 13px; resize: vertical; margin-top: 8px; }
+.copy-btn { display: none; margin-top: 8px; }
+
+/* ---- UML easter egg ---- */
+.uml-grid .thumbnail { padding: 4px; }
+.uml-grid .thumbnail img { height: 110px; width: 100%; object-fit: cover; object-position: top; }
+.lightbox { position: fixed; z-index: 2000; left: 0; top: 0; right: 0; bottom: 0; background: rgba(0,0,0,.85); overflow: auto; text-align: center; padding: 30px 10px; }
+.lightbox img { max-width: 100%; background: #fff; touch-action: pinch-zoom pan-x pan-y; }
+.lightbox .close { color: #fff; opacity: .9; font-size: 36px; position: fixed; right: 18px; top: 8px; }
+
+/* ================= MOBILE (< 768px) ================= */
+.wizard-steps-xs .step-indicator { min-height: 44px; text-align: left; white-space: normal; }
+.wizard-steps-xs .progress { height: 8px; margin: 6px 0 12px; }
+.wizard-steps-xs .list-group-item { min-height: 44px; padding-top: 12px; }
+.wizard-steps-xs .step-count { font-weight: bold; }
+
+@media (max-width: 767px) {
+  .container { padding-left: 15px; padding-right: 15px; }
+  .navbar-toggle { min-width: 44px; min-height: 44px; }
+  .navbar-nav > li > a { min-height: 44px; padding-top: 14px; padding-bottom: 14px; }
+  .wizard-title { font-size: 26px; margin-top: 12px; }
+  .panel-heading h1 { font-size: 24px; }
+  .jumbotron { padding: 15px; }
+  .jumbotron h1 { font-size: 36px; }
+  .jumbotron h2 { font-size: 22px; }
+  .jumbotron .negotiation dt { float: none; margin: 0; }
+  .jumbotron .negotiation dd { margin-left: 0; }
+  .jumbotron .negotiation ol { padding-left: 22px; }
+  .jumbotron p .btn { display: block; width: 100%; font-size: 18px; padding: 12px; }
+
+  .btn { min-height: 44px; }
+  .btn-xs, .btn-sm { min-height: 44px; padding: 8px 12px; font-size: 14px; }
+  .form-control, select.form-control, input.form-control { font-size: 16px; min-height: 44px; height: 44px; }
+  textarea.form-control { height: auto; min-height: 120px; }
+  .fixed-input, .type-select { max-width: 100%; width: 100%; }
+  input[type=checkbox] { width: 24px; height: 24px; }
+  .check-lbl { min-height: 44px; align-items: center; }
+  .check-lbl input[type=checkbox] { transform: none; }
+  button[type=submit].btn-primary, .step-footer .btn, .well > .btn, .btn-group.yn-toggle { }
+  .well > .btn-default, .step-footer .btn-primary { width: 100%; }
+  .step-footer { flex-direction: column; align-items: stretch; }
+  .step-footer > span:not(.user-note) { display: flex; gap: 8px; }
+  .step-footer > span:not(.user-note) .btn { flex: 1; }
+  .sticky-actions { position: sticky; bottom: 0; background: #fff; padding: 8px 0; border-top: 1px solid #ddd; z-index: 50; margin-left: -15px; margin-right: -15px; padding-left: 15px; padding-right: 15px; }
+  .panel-body { padding: 10px; }
+
+  /* form table -> single column */
+  .form-table, .form-table tbody, .form-table tr, .form-table td { display: block; width: 100% !important; }
+  .form-table .lbl { text-align: left; padding-bottom: 0; border-top: 0; }
+  .form-table td { border-top: 0; }
+  #cdesc { height: 120px; min-height: 120px; }
+  .form-table .btn { width: 100%; }
+
+  /* tables -> cards */
+  .table-cards, .table-cards thead, .table-cards tbody, .table-cards tr, .table-cards td { display: block; width: 100%; }
+  .table-cards thead { display: none; }
+  .table-cards > tbody > tr { border: 1px solid #ddd; margin-bottom: 10px; background: #fff; padding: 6px 0; }
+  .table-cards > tbody > tr > td { border: 0 !important; padding: 4px 10px; }
+  .table-cards > tbody > tr > td[data-label]:before { content: attr(data-label) ": "; font-weight: bold; color: #555; }
+  .table-cards > tbody > tr > td.tname:before { display: none; }
+  .table-cards > tbody > tr > td.actions { display: flex; gap: 8px; }
+  .table-cards > tbody > tr > td.actions .btn { flex: 1; margin: 0; }
+  .metrics-table .mchk, .metrics-table .mname { width: 100%; text-align: left; }
+  .metrics-table .mchk { float: left; width: 44px; }
+  .metrics-table .mname { padding-top: 10px; }
+  .metrics-table .mrow { margin-top: 8px; }
+  .mrow input.form-control { width: 90px; }
+  .table-responsive { border: 0; }
+  .table-responsive > .table-cards > tbody > tr > td, .table-cards td { white-space: normal !important; word-wrap: break-word; }
+  .jumbotron .lead-small, .jumbotron .negotiation { font-size: 14px; }
+
+  /* modal full screen */
+  .modal-dialog { margin: 0; width: 100%; height: 100%; }
+  .modal-content { min-height: 100%; border: 0; border-radius: 0; display: flex; flex-direction: column; }
+  .modal-header { position: sticky; top: 0; background: #fff; z-index: 2; }
+  .modal-body { flex: 1; }
+  .modal-footer { position: sticky; bottom: 0; background: #fff; }
+  .modal-footer .btn { width: 100%; background: #337ab7; color: #fff; font-size: 18px; }
+  .questionnaire, .questionnaire tbody, .questionnaire tr, .questionnaire td { display: block; width: 100% !important; }
+  .questionnaire td { border: 0; }
+  .questionnaire td.qtext { padding-bottom: 2px; }
+  .questionnaire td.qans { padding-top: 2px; padding-bottom: 12px; }
+  .modal-title { font-size: 16px; }
+
+  /* risk rating */
+  .tips { display: none; }
+  .tips-touch { display: block; }
+  .risk-scale span { font-size: 10px; }
+  .risk-scale .full { display: none; }
+  .risk-scale .abbr { display: inline; }
+  .yn-toggle { display: flex; width: 100%; }
+  .yn-toggle .btn { flex: 1; }
+  .risk-block, .risk-block > .risk-cat, .risk-block > .risk-body { display: block; width: 100%; }
+  .risk-block > .risk-cat { font-weight: bold; background: #f5f5f5; padding: 10px; }
+  .risk-result .lk span { margin: 4px 10px; }
+  .risk-group { padding: 0; }
+  .group-title { text-align: left; background: #eee; padding: 12px 10px; margin: 6px 0 0; min-height: 44px; cursor: pointer; }
+  .group-title .caret { display: inline-block !important; float: right; margin-top: 6px; }
+  .group-body { display: none; padding: 8px 4px; }
+  .risk-group.open .group-body { display: block; }
+  .factor-in { width: 72px; flex: 0 0 72px; }
+  .factor-name { padding: 8px 0; text-decoration: underline dotted; }
+  .risk-tip .close { min-width: 44px; min-height: 44px; font-size: 28px; line-height: 1; margin: -10px -12px 0 0; }
+  .risk-tip { position: fixed; z-index: 1500; left: 0; right: 0; bottom: 0; top: auto; width: auto; padding: 14px 16px 24px;
+              max-height: 50vh; overflow: auto; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 14px rgba(0,0,0,.3); }
+
+  /* results table */
+  .results-table { width: 100%; }
+  .results-table .sticky-col { position: sticky; left: 0; z-index: 1; }
+
+  /* controls */
+  .ctl-toolbar { flex-wrap: wrap; padding-bottom: 6px; }
+  .ctl-toolbar > span:not(.lists-lbl):not(.sel-count):not(.sep) { display: contents; }
+  .ctl-toolbar .btn { white-space: nowrap; }
+  .ctl-toolbar .lists-lbl { flex: 0 0 100%; }
+  .ctl-toolbar .sel-count { flex: 0 0 100%; margin-left: 0; font-size: 13px; }
+  .tips-box.collapse-xs { display: none; }
+  .all-cat .all-list { margin-left: 0; }
+
+  /* SLA */
+  .sla-btns { width: 100%; }
+  textarea.sla-xml { font-family: monospace; font-size: 12px; white-space: pre; overflow: auto; height: 60vh; }
+  .copy-btn { display: inline-block; width: 100%; }
+
+  /* metrics 2 accordion */
+  .stride-bar { min-height: 44px; padding-top: 12px; }
+  .stride-items { display: none; }
+  .stride-items.open { display: block; }
+
+  /* uml */
+  .uml-grid .thumbnail img { height: 90px; }
+}
+@media (min-width: 768px) {
+  .tips-box.collapse-xs { display: block; }
+  .stride-items { display: block !important; }
+}
+
+/* touch target for alert dismiss (phones) */
+@media (max-width: 767px) {
+  .alert .close { min-width: 44px; min-height: 44px; font-size: 28px; line-height: 1; opacity: .6; }
+  .alert-dismissable, .alert-dismissible { padding-right: 54px; }
+}
+
+/* mobile: footer easter-egg link reaches the 44px touch target */
+@media (max-width: 767px) {
+  .page-footer a { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 6px; }
+}
+@media (max-width: 767px) {
+  .metrics-table td.mchk { min-height: 44px; height: 44px; }
+}
+@media (max-width: 767px) {
+  .sla-btns .btn { display: flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; }
+}
+
+/* AI Assistant (update 2026) */
+.assistant .provider-ind { font-size: 13px; line-height: 1.8; }
+.chat-box { height: 360px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; padding: 12px; background: #fafafa; margin-bottom: 10px; }
+.chat-msg { margin-bottom: 10px; display: flex; }
+.chat-msg.user { justify-content: flex-end; }
+.chat-bubble { max-width: 85%; padding: 8px 12px; border-radius: 8px; background: #fff; border: 1px solid #ddd; }
+.chat-msg.user .chat-bubble { background: #337ab7; border-color: #2e6da4; color: #fff; }
+.chat-text { white-space: pre-wrap; word-wrap: break-word; }
+.chat-err { border-color: #d9534f; color: #a94442; }
+.chat-sugg { margin-top: 10px; padding: 8px; border: 1px solid #cde; border-radius: 4px; background: #f4f9fd; color: #333; }
+.quick-row .btn { margin: 0 6px 6px 0; white-space: normal; text-align: left; }
+.chat-form { margin-top: 6px; }
+@media (max-width: 767px) { .chat-box { height: 300px; } .chat-bubble { max-width: 95%; } .assistant .provider-ind { float: none !important; display: block; margin-top: 6px; } }

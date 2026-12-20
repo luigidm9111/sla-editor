@@ -1,0 +1,97 @@
+<div class="panel panel-default">
+  <div class="panel-heading"><h1>Risk Rating Results</h1></div>
+  <div class="panel-body">
+    <div class="well">In this table you can see the overall status of the system. For each component it shows the level of overall risk: an evaluation obtained by considering the risks associated with any threat previously chosen.</div>
+    <div class="table-responsive">
+      <table class="table results-table">
+        <thead><tr><th class="sticky-col"></th><th ng-repeat="c in comps">{{c.name}}</th></tr></thead>
+        <tbody>
+          <tr ng-repeat="s in Data.stride">
+            <th class="sticky-col">{{Data.strideLabel[s]}}</th>
+            <td ng-repeat="c in comps" ng-style="cellStyle(c, s)" class="rr-cell">{{cellText(c, s)}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="panel panel-default">
+  <div class="panel-heading"><h1>Security Controls Selection</h1></div>
+  <div class="panel-body">
+    <div class="well">
+      <p>Below there is a list of security controls suggested on the threats that you have previously chosen, plus other optional controls for each STRIDE category.</p>
+      <p>For each components select the appropriate security controls.</p>
+      <button type="button" class="btn btn-default btn-xs visible-xs-inline-block" ng-click="helpOpen = !helpOpen">Help</button>
+      <div class="tips-box" ng-class="{'collapse-xs': !helpOpen}">
+        <strong>TIPS:</strong>
+        <ul>
+          <li>Press the respective button to switch between 2 lists: "Suggested Controls" and "All Controls";</li>
+          <li>Choosing the Suggested Controls List, you have additional options. Pressing the "Only Required" button, you can filter to get only the security controls that are needed to solve your critical issues. The "Select All" button allows you to select all the controls shown in the table.</li>
+          <li>At the bottom of the page there is the "Reset" button to delete all previous selections.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="text-muted" ng-if="loading">Loading&hellip;</p>
+
+    <div ng-repeat="c in comps" class="ctl-comp">
+      <h3 class="text-center comp-title">{{c.name}} ({{c.type}})</h3>
+      <div class="ctl-toolbar">
+        <span class="lists-lbl">LISTS:</span>
+        <button type="button" class="btn btn-default" ng-class="{'is-active': c.view==='suggested'}" ng-click="c.view='suggested'">Suggested Controls</button>
+        <button type="button" class="btn btn-default" ng-class="{'is-active': c.view==='all'}" ng-click="c.view='all'">All controls</button>
+        <span class="sep hidden-xs">|</span>
+        <span ng-show="c.view==='suggested'">
+          <button type="button" class="btn btn-default" ng-click="c.onlyReq = !c.onlyReq">Only Required? {{c.onlyReq ? 'YES' : 'NO'}}</button>
+          <span class="sep hidden-xs">|</span>
+          <button type="button" class="btn btn-default" ng-click="selectAll(c)">Select All</button>
+          <button type="button" class="btn btn-default" ng-click="clearAll(c)">Clear All</button>
+        </span>
+        <span class="text-muted sel-count">{{count(c)}} selected</span>
+      </div>
+
+      <div ng-show="c.view==='suggested'">
+        <p class="text-muted" ng-if="!c.threatList.length">No threats selected for this component.</p>
+        <div class="threat-ctl" ng-repeat="t in c.threatList">
+          <p class="ctl-head">Suggested Controls for threat: <strong>{{t.name}}</strong></p>
+          <p>Stride: <strong>{{t.stride}}</strong> | Risk: <strong>{{t.level}}</strong></p>
+          <p class="threat-desc" ng-if="t.desc">Description: {{t.desc}}</p>
+          <div class="ctl-card" ng-repeat="k in t.controls" ng-if="visible(c, k)" ng-class="{picked: isSel(c, k)}">
+            <label class="check-lbl">
+              <input type="checkbox" ng-checked="isSel(c, k)" ng-click="toggleSel(c, k, t.stride)">
+              <span><b class="ctl-title">{{k.id}} {{k.name | uppercase}}</b> <span class="baseline">(Baseline Allocation: {{k.baseline}})</span>
+              <span class="ctl-desc">{{k.desc}}</span></span>
+            </label>
+          </div>
+          <p class="text-muted" ng-if="!t.controls.length">No suggested controls for this threat.</p>
+        </div>
+      </div>
+
+      <div ng-show="c.view==='all'">
+        <div class="all-cat" ng-repeat="cat in c.categories">
+          <p class="ctl-head">All Security Controls | STRIDE Category: <strong>{{cat.stride}}</strong></p>
+          <div class="stride-side hidden-xs"><span ng-repeat="ch in cat.stride.split(' ')[0].split('') track by $index">{{ch}}</span></div>
+          <div class="all-list">
+            <div class="ctl-card" ng-repeat="k in cat.controls track by $index" ng-class="{picked: isSel(c, k)}">
+              <label class="check-lbl">
+                <input type="checkbox" ng-checked="isSel(c, k)" ng-click="toggleSel(c, k, cat.stride)">
+                <span><b class="ctl-title">{{k.id}} {{k.name | uppercase}}</b> <span class="baseline">(Baseline Allocation: {{k.baseline}})</span>
+                <span class="ctl-desc">{{k.desc}}</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-footer sticky-actions">
+      <span class="user-note">{{Store.state.user.name}} {{Store.state.user.surname}} {{Store.state.user.id}}</span>
+      <span>
+        <button type="button" class="btn btn-primary" ng-click="save()">Save</button>
+        <button type="button" class="btn btn-default" ng-click="resetAll()">Reset</button>
+        <button type="button" class="btn btn-primary" ng-click="next()" ng-show="saved">Next</button>
+      </span>
+    </div>
+  </div>
+</div>

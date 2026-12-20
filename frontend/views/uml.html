@@ -1,0 +1,24 @@
+<div class="panel panel-default">
+  <div class="panel-heading"><h1>Implementation Details</h1></div>
+  <div class="panel-body">
+    <div class="well">
+      <p>Here you can see the implementation details of this application.</p>
+      <p>In order:</p>
+      <ul>
+        <li ng-repeat="d in diagrams">{{d.name}}</li>
+      </ul>
+    </div>
+    <div class="row uml-grid">
+      <div class="col-xs-6 col-sm-4 col-md-2" ng-repeat="d in diagrams">
+        <a href="" class="thumbnail" ng-click="$parent.big = d" title="{{d.name}}">
+          <img ng-src="{{d.src}}" alt="{{d.name}}" class="img-responsive">
+          <span class="caption small text-center">{{d.name}}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="lightbox" ng-if="big" ng-click="$parent.big = null">
+  <button type="button" class="close" aria-label="Close">&times;</button>
+  <img ng-src="{{big.src}}" alt="{{big.name}}">
+</div>

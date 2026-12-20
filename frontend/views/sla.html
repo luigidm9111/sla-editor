@@ -1,0 +1,24 @@
+<div class="panel panel-default">
+  <div class="panel-heading"><h1>Negotiated SLA</h1></div>
+  <div class="panel-body">
+    <div class="alert alert-danger" ng-if="error">{{error}}</div>
+    <div class="well">A Security SLA has been built according to your choices during the negotiation process. Check it and submit it in order to have it stored in your collection of negotiated SLAs. The next steps of the SPECS Application will enable you to sign and implement the SLA.</div>
+    <p class="text-muted" ng-if="loading">Loading&hellip;</p>
+    <div class="panel panel-default sla-panel" ng-repeat="s in slas">
+      <div class="panel-heading"><h3>SLA Component {{s.comp.name}}</h3></div>
+      <div class="panel-body">
+        <div class="btn-group btn-group-justified sla-btns" role="group">
+          <div class="btn-group" role="group"><button type="button" class="btn btn-primary" ng-class="{active: s.show}" ng-click="s.show = !s.show">Show/Hide</button></div>
+          <div class="btn-group" role="group"><a class="btn btn-primary" ng-href="{{s.url}}" download="{{s.file}}">download</a></div>
+        </div>
+        <div ng-show="s.show">
+          <textarea class="form-control sla-xml" readonly ng-model="s.xml" aria-label="SLA XML"></textarea>
+          <button type="button" class="btn btn-default btn-sm copy-btn" ng-click="copy(s)">Copy</button>
+        </div>
+      </div>
+    </div>
+    <div class="step-footer">
+      <span class="user-note">{{Store.state.user.name}} {{Store.state.user.surname}} {{Store.state.user.id}}</span>
+    </div>
+  </div>
+</div>

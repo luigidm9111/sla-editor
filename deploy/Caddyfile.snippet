@@ -1,0 +1,10 @@
+# Example Caddy snippet — add to /etc/caddy/Caddyfile
+# Validate: caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy
+sla.example.com {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:9190
+}

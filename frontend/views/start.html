@@ -1,0 +1,29 @@
+<div class="panel panel-default">
+  <div class="panel-heading"><h1>Start SLA Negotiation</h1></div>
+  <div class="panel-body">
+    <div class="well">
+      This wizard allows you to follow all the steps required to perform risk analysis of your application and gives you a hand in choosing the correct security controls to include in the Service Level Agreement.
+    </div>
+    <div class="well">
+      <form name="f" novalidate ng-submit="save()">
+        <h4>Insert your data</h4>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" class="form-control fixed-input" ng-model="form.name" maxlength="25" required ng-change="saved=false">
+          <span class="req" ng-show="submitted && f.name.$invalid">Required!</span>
+        </div>
+        <div class="form-group">
+          <label for="surname">Surname</label>
+          <input id="surname" name="surname" type="text" class="form-control fixed-input" ng-model="form.surname" maxlength="45" required ng-change="saved=false">
+          <span class="req" ng-show="submitted && f.surname.$invalid">Required!</span>
+        </div>
+        <button type="submit" class="btn btn-primary" ng-disabled="busy">Save</button>
+        <span class="saved-note" ng-show="saved">Saved.</span>
+      </form>
+    </div>
+    <div class="step-footer" ng-show="saved">
+      <span class="user-note">{{Store.state.user.name}} {{Store.state.user.surname}} {{Store.state.user.id}}</span>
+      <button type="button" class="btn btn-primary" ng-click="next()">Next</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Aggregatore di root: "git clone && mvn package cargo:run" (vedi README.md). Il modulo reale e' backend/ (WAR con frontend incluso). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>it.slaeditor</groupId>
+  <artifactId>slaeditor-parent</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>SLA Editor (root)</name>
+  <modules>
+    <module>backend</module>
+  </modules>
+</project>

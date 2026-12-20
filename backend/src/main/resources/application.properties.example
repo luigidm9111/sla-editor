@@ -1,0 +1,17 @@
+# Copia i valori che ti servono in variabili d'ambiente (o in un file .env letto da systemd EnvironmentFile).
+# Nessun segreto nel repo. Tutti opzionali: senza DB_URL il profilo -Pembedded-db avvia MariaDB embedded (solo demo).
+PORT=9190                    # porta HTTP (java -jar). Con Tomcat/Cargo vale la porta del container
+BIND_ADDRESS=127.0.0.1       # 0.0.0.0 per esporre
+STATIC_DIR=../frontend       # cartella frontend servita con fallback SPA (default: contenuto del WAR, poi ../frontend)
+DB_URL=jdbc:mysql://127.0.0.1:3306/slaeditor?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true
+DB_USER=slaeditor
+DB_PASSWORD=change-me-generate-randomly
+DB_POOL_MAX=3
+AUTH_REQUIRED=false          # true: token Bearer obbligatorio e legacy /user/{Name}/{Surname} disabilitato
+TOKEN_TTL_HOURS=24
+
+# --- AI Threat Modeling Assistant (update 2026) ---
+# SLA_AI_PROVIDER=none|openai|hermes
+# openai:  OPENAI_API_BASE (default https://api.openai.com/v1), OPENAI_API_KEY, OPENAI_MODEL
+# hermes:  HERMES_API_BASE (es. http://127.0.0.1:<porta>/v1), HERMES_API_KEY, HERMES_MODEL
+# SLA_AI_MAX_TOKENS (1500), SLA_AI_TIMEOUT_SEC (90)

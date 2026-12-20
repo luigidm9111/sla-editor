@@ -1,0 +1,431 @@
+{
+ "_meta": {
+  "title": "Categorie di minacce AI e cloud 2026 - sintesi dell'autore del progetto",
+  "note": "Testi scritti da zero e sintetici; non riproducono i documenti citati. Il mapping verso i controlli e' un suggerimento di partenza da validare caso per caso. Gli ID dei controlli sono NIST SP 800-53 Rev. 5 e le categorie NIST CSF 2.0.",
+  "sources": [
+   {
+    "name": "OWASP Top 10 for LLM Applications 2025",
+    "url": "https://genai.owasp.org/llm-top-10/"
+   },
+   {
+    "name": "OWASP Top 10 for Agentic Applications 2026",
+    "url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+   },
+   {
+    "name": "OWASP GenAI - Agentic AI Threats and Mitigations",
+    "url": "https://genai.owasp.org/"
+   },
+   {
+    "name": "MITRE ATLAS",
+    "url": "https://atlas.mitre.org/"
+   },
+   {
+    "name": "NIST AI RMF 1.0 (gennaio 2023)",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   },
+   {
+    "name": "NIST AI 600-1 Generative AI Profile (luglio 2024)",
+    "url": "https://doi.org/10.6028/NIST.AI.600-1"
+   },
+   {
+    "name": "NIST Cybersecurity Framework 2.0",
+    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
+   },
+   {
+    "name": "NIST SP 800-53 Rev. 5",
+    "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+   },
+   {
+    "name": "CSA AI Controls Matrix (AICM) v1.0 (luglio 2025)",
+    "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+   }
+  ],
+  "stride_values": [
+   "SPOOFING",
+   "TAMPERING",
+   "REPUDIATION",
+   "INFORMATION DISCLOSURE",
+   "DENIAL OF SERVICE",
+   "ELEVATION OF PRIVILEGE"
+  ]
+ },
+ "threat_categories": [
+  {
+   "id": "AI-01",
+   "name": "Prompt injection (diretta e indiretta)",
+   "domain": "ai",
+   "stride": "TAMPERING",
+   "framework_refs": [
+    "OWASP LLM01:2025",
+    "MITRE ATLAS AML.T0051",
+    "NIST AI 600-1: Information Security"
+   ],
+   "description": "Istruzioni ostili inserite in input utente, documenti, pagine web o risultati di tool alterano il comportamento del modello e aggirano le regole dell'applicazione.",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "SI-10",
+    "SI-15",
+    "AC-6",
+    "SA-8",
+    "SI-4"
+   ],
+   "nist_csf_2_0": [
+    "PR.DS",
+    "PR.PS",
+    "DE.CM"
+   ]
+  },
+  {
+   "id": "AI-02",
+   "name": "Divulgazione di dati sensibili tramite LLM",
+   "domain": "ai",
+   "stride": "INFORMATION DISCLOSURE",
+   "framework_refs": [
+    "OWASP LLM02:2025",
+    "NIST AI 600-1: Data Privacy"
+   ],
+   "description": "Il modello restituisce dati personali, segreti o proprietà intellettuale presenti in addestramento, contesto o memoria.",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "AC-3",
+    "AC-4",
+    "SC-28",
+    "SI-12",
+    "SI-15",
+    "AU-12"
+   ],
+   "nist_csf_2_0": [
+    "PR.DS",
+    "GV.PO"
+   ]
+  },
+  {
+   "id": "AI-03",
+   "name": "Supply chain di modelli, dataset e librerie AI",
+   "domain": "ai",
+   "stride": "TAMPERING",
+   "framework_refs": [
+    "OWASP LLM03:2025",
+    "MITRE ATLAS AML.T0010",
+    "NIST AI 600-1: Value Chain and Component Integration"
+   ],
+   "description": "Modelli pre-addestrati, adapter, dataset, plugin o dipendenze compromessi introducono backdoor o vulnerabilità.",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "SR-3",
+    "SR-4",
+    "SR-5",
+    "SA-9",
+    "SA-10",
+    "SI-7",
+    "CM-8"
+   ],
+   "nist_csf_2_0": [
+    "GV.SC",
+    "ID.AM"
+   ]
+  },
+  {
+   "id": "AI-04",
+   "name": "Avvelenamento di dati e modello",
+   "domain": "ai",
+   "stride": "TAMPERING",
+   "framework_refs": [
+    "OWASP LLM04:2025",
+    "OWASP LLM08:2025",
+    "MITRE ATLAS AML.T0020"
+   ],
+   "description": "Dati di addestramento, fine-tuning o recupero (RAG) manipolati degradano accuratezza o inseriscono comportamenti nascosti.",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "SI-7",
+    "SI-10",
+    "SA-11",
+    "CM-3",
+    "AU-10"
+   ],
+   "nist_csf_2_0": [
+    "PR.DS",
+    "ID.RA"
+   ]
+  },
+  {
+   "id": "AI-05",
+   "name": "Gestione impropria dell'output del modello",
+   "domain": "ai",
+   "stride": "ELEVATION OF PRIVILEGE",
+   "framework_refs": [
+    "OWASP LLM05:2025"
+   ],
+   "description": "L'output del modello viene passato senza validazione a browser, shell, SQL o API, abilitando XSS, injection o esecuzione di codice.",
+   "component_types": [
+    "custom web app",
+    "external software as service"
+   ],
+   "nist_800_53_r5": [
+    "SI-10",
+    "SI-15",
+    "SA-15",
+    "SC-18"
+   ],
+   "nist_csf_2_0": [
+    "PR.PS"
+   ]
+  },
+  {
+   "id": "AI-06",
+   "name": "Agency eccessiva e abuso di tool dell'agente",
+   "domain": "ai",
+   "stride": "ELEVATION OF PRIVILEGE",
+   "framework_refs": [
+    "OWASP LLM06:2025",
+    "OWASP Top 10 for Agentic Applications 2026 (ASI01 Agent Goal Hijack)",
+    "NIST AI 600-1: Human-AI Configuration"
+   ],
+   "description": "Un agente con permessi, funzioni o autonomia superiori al necessario compie azioni dannose, anche per dirottamento dell'obiettivo (goal hijack).",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "AC-6",
+    "AC-5",
+    "CM-7",
+    "AU-2",
+    "CA-8"
+   ],
+   "nist_csf_2_0": [
+    "PR.AA",
+    "GV.RR"
+   ]
+  },
+  {
+   "id": "AI-07",
+   "name": "Fuga del prompt di sistema",
+   "domain": "ai",
+   "stride": "INFORMATION DISCLOSURE",
+   "framework_refs": [
+    "OWASP LLM07:2025"
+   ],
+   "description": "Il prompt di sistema contiene credenziali, regole o logica che un attaccante può estrarre e riutilizzare.",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "SC-12",
+    "SC-28",
+    "IA-5",
+    "SA-8"
+   ],
+   "nist_csf_2_0": [
+    "PR.DS"
+   ]
+  },
+  {
+   "id": "AI-08",
+   "name": "Consumo illimitato di risorse e costi (denial of wallet)",
+   "domain": "ai",
+   "stride": "DENIAL OF SERVICE",
+   "framework_refs": [
+    "OWASP LLM10:2025",
+    "MITRE ATLAS AML.T0029"
+   ],
+   "description": "Richieste molto grandi o ripetute esauriscono quote, calcolo o budget del provider; possibile anche estrazione del modello tramite query massive.",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "SC-5",
+    "SC-6",
+    "AC-7",
+    "AU-6",
+    "CP-2"
+   ],
+   "nist_csf_2_0": [
+    "PR.IR",
+    "DE.CM"
+   ]
+  },
+  {
+   "id": "AI-09",
+   "name": "Disinformazione e allucinazioni usate come base decisionale",
+   "domain": "ai",
+   "stride": "REPUDIATION",
+   "framework_refs": [
+    "OWASP LLM09:2025",
+    "NIST AI 600-1: Confabulation"
+   ],
+   "description": "Contenuti plausibili ma errati vengono accettati senza verifica e finiscono in decisioni, codice o documenti di conformità.",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "CA-2",
+    "SI-4",
+    "AU-6",
+    "PL-4"
+   ],
+   "nist_csf_2_0": [
+    "GV.OV",
+    "ID.RA"
+   ]
+  },
+  {
+   "id": "CL-01",
+   "name": "Errata configurazione di identità e permessi cloud",
+   "domain": "cloud",
+   "stride": "ELEVATION OF PRIVILEGE",
+   "framework_refs": [
+    "CSA CCM v4 (IAM, CCC)",
+    "NIST CSF 2.0 PR.AA"
+   ],
+   "description": "Ruoli troppo ampi, chiavi di lunga durata, bucket o snapshot pubblici e policy permissive espongono risorse cloud.",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "AC-2",
+    "AC-3",
+    "AC-6",
+    "CM-2",
+    "CM-6",
+    "CA-7"
+   ],
+   "nist_csf_2_0": [
+    "PR.AA",
+    "PR.PS",
+    "ID.RA"
+   ]
+  },
+  {
+   "id": "CL-02",
+   "name": "Segreti e token esposti in repository, pipeline e log",
+   "domain": "cloud",
+   "stride": "INFORMATION DISCLOSURE",
+   "framework_refs": [
+    "CSA CCM v4 (CEK)",
+    "NIST SP 800-53 r5 IA-5"
+   ],
+   "description": "Chiavi API, token di servizio e credenziali nel codice, nelle variabili di CI/CD o nei log permettono accesso non autorizzato, incluse le chiavi dei provider AI.",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "IA-5",
+    "SC-12",
+    "SC-28",
+    "AU-9",
+    "SA-15"
+   ],
+   "nist_csf_2_0": [
+    "PR.AA",
+    "PR.DS"
+   ]
+  },
+  {
+   "id": "CL-03",
+   "name": "Abuso di API e controllo di accesso a livello di oggetto",
+   "domain": "cloud",
+   "stride": "SPOOFING",
+   "framework_refs": [
+    "OWASP API Security Top 10 2023 (API1)",
+    "CSA CCM v4"
+   ],
+   "description": "API esposte senza autorizzazione per oggetto, limiti di frequenza o inventario consentono accesso ai dati di altri tenant o utenti.",
+   "component_types": [
+    "custom web app",
+    "external software as service"
+   ],
+   "nist_800_53_r5": [
+    "AC-3",
+    "AC-4",
+    "SC-7",
+    "SI-10",
+    "AU-12"
+   ],
+   "nist_csf_2_0": [
+    "PR.AA",
+    "ID.AM"
+   ]
+  },
+  {
+   "id": "CL-04",
+   "name": "Compromissione della supply chain software e SaaS",
+   "domain": "cloud",
+   "stride": "TAMPERING",
+   "framework_refs": [
+    "NIST CSF 2.0 GV.SC",
+    "NIST SP 800-161 Rev.1"
+   ],
+   "description": "Dipendenze, immagini container, integrazioni SaaS o fornitori compromessi propagano codice malevolo o accessi.",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "SR-3",
+    "SR-5",
+    "SA-9",
+    "SA-11",
+    "SI-2",
+    "RA-5"
+   ],
+   "nist_csf_2_0": [
+    "GV.SC",
+    "ID.RA"
+   ]
+  },
+  {
+   "id": "CL-05",
+   "name": "Ransomware e distruzione dei backup",
+   "domain": "cloud",
+   "stride": "DENIAL OF SERVICE",
+   "framework_refs": [
+    "NIST CSF 2.0 RC.RP"
+   ],
+   "description": "Cifratura o cancellazione di dati e backup con credenziali privilegiate rende indisponibile il servizio e impedisce il ripristino.",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "CP-9",
+    "CP-10",
+    "AC-6",
+    "SI-4",
+    "IR-4"
+   ],
+   "nist_csf_2_0": [
+    "PR.DS",
+    "RS.MI",
+    "RC.RP"
+   ]
+  },
+  {
+   "id": "CL-06",
+   "name": "Isolamento insufficiente tra tenant, container e funzioni serverless",
+   "domain": "cloud",
+   "stride": "ELEVATION OF PRIVILEGE",
+   "framework_refs": [
+    "CSA CCM v4 (IVS)"
+   ],
+   "description": "Immagini non aggiornate, privilegi eccessivi del runtime o reti piatte permettono movimento laterale o fuga dal container.",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "SC-7",
+    "SC-39",
+    "CM-7",
+    "SI-2",
+    "SC-4"
+   ],
+   "nist_csf_2_0": [
+    "PR.IR",
+    "PR.PS"
+   ]
+  },
+  {
+   "id": "CL-07",
+   "name": "Log e telemetria insufficienti per rilevare incidenti",
+   "domain": "cloud",
+   "stride": "REPUDIATION",
+   "framework_refs": [
+    "NIST CSF 2.0 DE.CM"
+   ],
+   "description": "Eventi di accesso, uso di modelli e azioni degli agenti non vengono registrati o monitorati, impedendo rilevazione e analisi forense.",
+   "component_types": "all",
+   "nist_800_53_r5": [
+    "AU-2",
+    "AU-6",
+    "AU-12",
+    "SI-4",
+    "IR-5"
+   ],
+   "nist_csf_2_0": [
+    "DE.CM",
+    "DE.AE",
+    "RS.MA"
+   ]
+  }
+ ]
+}
